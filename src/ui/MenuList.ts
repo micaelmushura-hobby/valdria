@@ -24,9 +24,9 @@ export interface MenuList {
 export function createMenuList(
   items: readonly MenuItem[],
   onConfirm: (id: string) => void,
-  className = 'menu-list',
+  className = '',
 ): MenuList {
-  const list = el('ul', className);
+  const list = el('ul', `menu-list ${className}`.trim());
   list.setAttribute('role', 'menu');
   let current: readonly MenuItem[] = [];
   let buttons: HTMLButtonElement[] = [];
