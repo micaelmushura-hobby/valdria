@@ -4,7 +4,7 @@
  */
 import { isFacing, type Facing } from './grid';
 
-export const MAP_OBJECT_TYPES = ['spawn', 'warp', 'npc', 'sign', 'rest'] as const;
+export const MAP_OBJECT_TYPES = ['spawn', 'warp', 'npc', 'sign', 'rest', 'enemy'] as const;
 export type MapObjectType = (typeof MAP_OBJECT_TYPES)[number];
 export type PropValue = string | number | boolean;
 

@@ -25,6 +25,7 @@ export function buildNewGameState(input: NewGameInput): GameStateData {
     seedRoot: input.seedRoot >>> 0,
     clock: { ...newGame.startClock },
     location: { ...newGame.startLocation },
+    lastRest: { ...newGame.startLocation },
     party: { active: [protagonist.id], reserve: [] },
     characters: { [protagonist.id]: protagonist },
     inventory: { conchas: newGame.startConchas, fragmentos: 0 },
@@ -91,6 +92,17 @@ export const GameState = {
 
   setLocation(location: GameStateData['location']): void {
     state = { ...GameState.get(), location: { ...location } };
+  },
+
+  /** Troca o estado inteiro (ex.: resultado de uma batalha). */
+  replace(next: GameStateData): void {
+    state = next;
+    for (const c of Object.values(next.characters))
+      events.emit('character:changed', { character: c });
+  },
+
+  setLastRest(location: GameStateData['location']): void {
+    state = { ...GameState.get(), lastRest: { ...location } };
   },
 
   setClock(clock: GameStateData['clock']): void {

@@ -32,6 +32,8 @@ export class NpcController {
     private readonly rng: Rng,
     /** Tile livre de paredes e do jogador? */
     private readonly isFree: (x: number, y: number) => boolean,
+    /** NPCs com `requiresFlag` só aparecem com a flag ligada. */
+    private readonly flagOn: (flag: string) => boolean = () => true,
   ) {
     for (const o of map.objects) {
       if (o.type !== 'npc') continue;
@@ -51,7 +53,9 @@ export class NpcController {
 
   setNight(night: boolean): void {
     for (const n of this.npcs) {
-      const visible = visibleAt(n.def.schedule, night);
+      const visible =
+        visibleAt(n.def.schedule, night) &&
+        (!n.def.requiresFlag || this.flagOn(n.def.requiresFlag));
       if (visible === n.visible) continue;
       n.visible = visible;
       // Volta para "casa" ao reaparecer.

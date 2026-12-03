@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "enemies": [
+    {
+      "id": "pirata_desbotado",
+      "name": "Pirata, o cachorro do Zeca",
+      "tier": "elite",
+      "color": "#b5763c",
+      "size": 36,
+      "faded": true,
+      "stats": { "hp": 95, "atk": 12, "def": 5, "ecoDef": 4, "vel": 6, "esp": 3, "accuracy": 88, "evasion": 4, "crit": 3 },
+      "growth": {},
+      "weak": ["luz"],
+      "resist": [],
+      "immune": [],
+      "ai": "agressivo",
+      "actions": [
+        { "id": "mordida", "name": "Mordida", "type": "strike", "power": 1.0, "hits": 1, "weight": 4 },
+        { "id": "rosnado", "name": "Rosnado", "type": "status", "status": "quebra_guarda", "chance": 0.7, "target": "enemy", "weight": 1 },
+        { "id": "uivo_cinza", "name": "Uivo Cinza", "type": "status", "status": "desbotando", "chance": 0.5, "target": "enemy", "weight": 1, "when": { "hpBelow": 0.5 } }
+      ],
+      "conchas": [5, 8],
+      "fleeable": false,
+      "sight": 4,
+      "mapSpeed": 3,
+      "restoredLine": "O pelo do Pirata volta a ser caramelo. Ele abana o rabo, confuso, e corre para o cais."
+    },
+    {
+      "id": "caranguejo_cinza",
+      "name": "Caranguejo Cinza",
+      "tier": "common",
+      "color": "#d0503c",
+      "size": 28,
+      "faded": true,
+      "stats": { "hp": 48, "atk": 10, "def": 9, "ecoDef": 3, "vel": 4, "esp": 2, "accuracy": 85, "evasion": 3, "crit": 2 },
+      "growth": { "hp": 12, "atk": 2, "def": 1.5, "ecoDef": 1, "vel": 0.4, "esp": 0.5 },
+      "weak": ["luz", "vento"],
+      "resist": ["mare"],
+      "immune": [],
+      "ai": "defensivo",
+      "actions": [
+        { "id": "pinca", "name": "Pinça", "type": "strike", "power": 0.9, "hits": 2, "weight": 3 },
+        { "id": "casco", "name": "Fechar o Casco", "type": "concentrate", "weight": 1, "when": { "hpBelow": 0.6 } }
+      ],
+      "conchas": [2, 5],
+      "fleeable": true,
+      "sight": 3,
+      "mapSpeed": 2,
+      "restoredLine": "O caranguejo fica vermelho de novo e corre de lado para o mar."
+    },
+    {
+      "id": "gaivota_desbotada",
+      "name": "Gaivota Desbotada",
+      "tier": "common",
+      "color": "#e8e8e8",
+      "size": 26,
+      "faded": true,
+      "stats": { "hp": 36, "atk": 11, "def": 3, "ecoDef": 5, "vel": 10, "esp": 4, "accuracy": 90, "evasion": 12, "crit": 5 },
+      "growth": { "hp": 9, "atk": 2.2, "def": 0.8, "ecoDef": 1, "vel": 0.8, "esp": 0.6 },
+      "weak": ["luz"],
+      "resist": ["vento"],
+      "immune": [],
+      "ai": "covarde",
+      "actions": [
+        { "id": "bicada", "name": "Bicada", "type": "strike", "power": 1.0, "hits": 1, "weight": 3 },
+        { "id": "rasante", "name": "Rasante", "type": "strike", "power": 0.7, "hits": 3, "weight": 2 },
+        { "id": "fugir", "name": "Fugir", "type": "flee", "weight": 3, "when": { "hpBelow": 0.25 } }
+      ],
+      "conchas": [3, 6],
+      "fleeable": true,
+      "sight": 5,
+      "mapSpeed": 4,
+      "restoredLine": "A gaivota recupera o branco e o cinza de verdade, e grita como gaivota."
+    }
+  ]
+}

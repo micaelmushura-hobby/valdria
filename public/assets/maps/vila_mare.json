@@ -10,7 +10,7 @@
  "tilewidth": 16,
  "tileheight": 16,
  "nextlayerid": 3,
- "nextobjectid": 16,
+ "nextobjectid": 22,
  "properties": [
   {
    "name": "regionId",
@@ -1579,6 +1579,159 @@
        "name": "facing",
        "type": "string",
        "value": "down"
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "name": "",
+     "type": "npc",
+     "x": 192,
+     "y": 320,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "npc",
+       "type": "string",
+       "value": "pirata"
+      },
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "name": "",
+     "type": "enemy",
+     "x": 176,
+     "y": 336,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "pirata_desbotado"
+      },
+      {
+       "name": "level",
+       "type": "int",
+       "value": 1
+      },
+      {
+       "name": "once",
+       "type": "string",
+       "value": "prologo.pirata"
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "name": "",
+     "type": "enemy",
+     "x": 352,
+     "y": 320,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "caranguejo_cinza"
+      },
+      {
+       "name": "level",
+       "type": "int",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "name": "",
+     "type": "enemy",
+     "x": 448,
+     "y": 304,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "gaivota_desbotada"
+      },
+      {
+       "name": "level",
+       "type": "int",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "name": "",
+     "type": "enemy",
+     "x": 496,
+     "y": 336,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "caranguejo_cinza"
+      },
+      {
+       "name": "level",
+       "type": "int",
+       "value": 2
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "name": "",
+     "type": "enemy",
+     "x": 672,
+     "y": 320,
+     "width": 16,
+     "height": 16,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "enemy",
+       "type": "string",
+       "value": "gaivota_desbotada"
+      },
+      {
+       "name": "level",
+       "type": "int",
+       "value": 3
+      },
+      {
+       "name": "count",
+       "type": "int",
+       "value": 2
       }
      ]
     }

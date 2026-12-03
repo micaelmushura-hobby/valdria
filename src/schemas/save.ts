@@ -6,7 +6,7 @@
 import { z } from 'zod';
 import { idSchema, statsSchema } from './common';
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 export const META_VERSION = 1;
 export const SAVE_FORMAT = 'valdria-save';
 
@@ -71,6 +71,8 @@ export const gameStateSchema = z
       minute: z.number().int().min(0).max(1439),
     }),
     location: newGameFileSchema.shape.startLocation,
+    /** Último descanso (cama/fogueira): para onde a derrota leva. */
+    lastRest: newGameFileSchema.shape.startLocation,
     party: z.strictObject({
       active: z.array(idSchema).min(1).max(3),
       reserve: z.array(idSchema),

@@ -86,6 +86,8 @@ export const npcSchema = z.strictObject({
   behavior: z.enum(['idle', 'wander']),
   /** Vira para o jogador ao conversar. */
   turnToPlayer: z.boolean(),
+  /** Só aparece com esta flag ligada (ex.: depois de um evento). */
+  requiresFlag: z.string().min(1).optional(),
 });
 export const npcsFileSchema = z.strictObject({
   version: z.number().int().positive(),

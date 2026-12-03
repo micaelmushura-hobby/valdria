@@ -85,10 +85,12 @@
 - Velocidade de batalha 1×/2×/3× e "Repetir último turno".
 
 **Critérios de aceite**
-- [ ] Prólogo: lutar contra o cachorro desbotado no cais, vencer, cor volta ao cachorro.
-- [ ] Digitar uma sequência que contém uma Arte executa a Arte (teste + manual).
-- [ ] Subir de nível no meio da sessão e distribuir pontos.
-- [ ] Combate jogável só com toque no celular.
+- [x] Prólogo: lutar contra o cachorro desbotado no cais, vencer, cor volta ao cachorro.
+- [x] Digitar uma sequência que contém uma Arte executa a Arte (teste + manual).
+- [x] Subir de nível no meio da sessão e distribuir pontos.
+- [x] Combate jogável só com toque no celular.
+
+> Concluído em 2026-12-03. Ecos, Item e ações de classe aparecem no menu, mas desabilitados (Marcos 4/5). Status já funcionam no combate (`statuses.json`); falta só a parte de Ecos/itens do Marco 4.
 
 ---
 

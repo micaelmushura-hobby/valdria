@@ -23,6 +23,8 @@ export function openRestMenu(
   scene: Phaser.Scene,
   opts: { open: Opener; onDone: () => void },
 ): void {
+  // Tocar num ponto de descanso já o marca como o lugar de volta após derrota.
+  GameState.setLastRest(GameState.get().location);
   const items = [
     { id: 'morning', label: t('rest.morning') },
     { id: 'evening', label: t('rest.evening') },

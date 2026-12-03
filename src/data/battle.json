@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "speeds": [1, 2, 3],
+  "timing": {
+    "transitionMs": 400,
+    "arrowMs": 260,
+    "artBannerMs": 700,
+    "eventMs": 450,
+    "damageNumberMs": 700,
+    "restoreMs": 1400
+  },
+  "chaseLeash": 8,
+  "postBattleGraceMs": 2500
+}

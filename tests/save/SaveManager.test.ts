@@ -131,17 +131,19 @@ describe('migrações', () => {
     expect(() => migrate({ version: 3 }, 2, {})).toThrow(/mais nova/);
   });
 
-  it('parseSave usa a tabela de migrações (save v1 lido por um jogo v2)', () => {
-    const v1 = newState();
-    const file = { format: SAVE_FORMAT, savedAt: 'x', state: v1 };
-    const table = { 1: (d: Record<string, unknown>) => ({ ...d }) };
-    expect(parseSave(file, table, 2).state.version).toBe(2);
+  it('parseSave usa a tabela de migrações passada', () => {
+    const old = { ...newState(), version: SAVE_VERSION - 1 };
+    const file = { format: SAVE_FORMAT, savedAt: 'x', state: old };
+    const table = { [SAVE_VERSION - 1]: (d: Record<string, unknown>) => ({ ...d }) };
+    expect(parseSave(file, table).state.version).toBe(SAVE_VERSION);
   });
 
   it('save v1 real (Marco 1, sem mapa) vira v2 e cai no spawn padrão da casa', () => {
     const v2 = newState();
+    const { lastRest: _drop, ...withoutRest } = v2;
+    void _drop;
     const v1 = {
-      ...v2,
+      ...withoutRest,
       version: 1,
       location: { regionId: 'vila_mare', x: 0, y: 0, facing: 'down' },
     };
@@ -155,5 +157,7 @@ describe('migrações', () => {
       facing: 'down',
     });
     expect(out.state.characters).toEqual(v2.characters);
+    // v2 → v3: ganha o último descanso (casa da avó).
+    expect(out.state.lastRest).toMatchObject({ mapId: V1_DEFAULT_MAP, x: -1, y: -1 });
   });
 });

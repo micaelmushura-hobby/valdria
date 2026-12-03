@@ -209,5 +209,29 @@ export function build(): object {
   m.object({ type: 'npc', x: 32, y: 7, props: { npc: 'cida', facing: 'down' } });
   m.object({ type: 'npc', x: 37, y: 17, props: { npc: 'amaro', facing: 'down' } });
 
+  m.object({ type: 'npc', x: 12, y: 20, props: { npc: 'pirata', facing: 'down' } });
+
+  // Prólogo: o Pirata desbotado guarda o cais. Bichos desbotados na praia leste.
+  m.object({
+    type: 'enemy',
+    x: 11,
+    y: 21,
+    props: { enemy: 'pirata_desbotado', level: 1, once: 'prologo.pirata' },
+  });
+  m.object({ type: 'enemy', x: 22, y: 20, props: { enemy: 'caranguejo_cinza', level: 1 } });
+  m.object({ type: 'enemy', x: 28, y: 19, props: { enemy: 'gaivota_desbotada', level: 2 } });
+  m.object({
+    type: 'enemy',
+    x: 31,
+    y: 21,
+    props: { enemy: 'caranguejo_cinza', level: 2, count: 2 },
+  });
+  m.object({
+    type: 'enemy',
+    x: 42,
+    y: 20,
+    props: { enemy: 'gaivota_desbotada', level: 3, count: 2 },
+  });
+
   return m.toTiled({ regionId: 'vila_mare', name: 'Vila Maré', indoor: false });
 }

@@ -3,6 +3,14 @@ import { artsFileSchema, type ArtsFile } from './arts';
 import { classesFileSchema, type ClassesFile } from './classes';
 import { i18nDictSchema } from './i18n';
 import { progressionFileSchema, type ProgressionFile } from './progression';
+import {
+  battleFileSchema,
+  enemiesFileSchema,
+  statusesFileSchema,
+  type BattleFile,
+  type EnemiesFile,
+  type StatusesFile,
+} from './battle';
 import { dialoguesFileSchema, brokenLinks, type DialogueDef, type DialoguesFile } from './dialogue';
 import { newGameFileSchema, type NewGameFile } from './save';
 import {
@@ -17,6 +25,7 @@ import type { I18nDict } from '../core/i18n';
 import { commandsPerTurn } from '../systems/stats/commands';
 
 export * from './arts';
+export * from './battle';
 export * from './classes';
 export * from './common';
 export * from './dialogue';
@@ -39,6 +48,9 @@ export const DATA_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   'regions.json': regionsFileSchema,
   'npcs.json': npcsFileSchema,
   'dialogues/vila_mare.json': dialoguesFileSchema,
+  'enemies.json': enemiesFileSchema,
+  'statuses.json': statusesFileSchema,
+  'battle.json': battleFileSchema,
 };
 
 /** Arquivos de diálogo (todos são juntados num só dicionário). */
@@ -53,6 +65,9 @@ export interface GameData {
   world: WorldFile;
   regions: RegionsFile;
   npcs: NpcsFile;
+  enemies: EnemiesFile;
+  statuses: StatusesFile;
+  battle: BattleFile;
   /** Todos os diálogos de todos os arquivos, por id. */
   dialogues: Record<string, DialogueDef>;
 }
@@ -70,6 +85,9 @@ export function assembleGameData(files: Readonly<Record<string, unknown>>): Game
     world: files['world.json'] as WorldFile,
     regions: files['regions.json'] as RegionsFile,
     npcs: files['npcs.json'] as NpcsFile,
+    enemies: files['enemies.json'] as EnemiesFile,
+    statuses: files['statuses.json'] as StatusesFile,
+    battle: files['battle.json'] as BattleFile,
     dialogues,
   };
 }
@@ -167,7 +185,7 @@ export function crossCheck(data: GameData): DataIssue[] {
       add('arts.json', cls.id, `classe ${cls.id} sem Arte de LV 1`);
     }
   }
-  issues.push(...worldIssues(data));
+  issues.push(...worldIssues(data), ...battleIssues(data));
   return issues;
 }
 
@@ -216,6 +234,42 @@ function worldIssues(data: GameData): DataIssue[] {
   }
   if (data.world.npcWander.pauseMaxMs < data.world.npcWander.pauseMinMs) {
     add('world.json', '.npcWander', 'pauseMaxMs menor que pauseMinMs');
+  }
+  return issues;
+}
+
+/** Regras do combate: ids únicos e status referenciados existem. */
+function battleIssues(data: GameData): DataIssue[] {
+  const issues: DataIssue[] = [];
+  const add = (file: string, path: string, message: string) => issues.push({ file, path, message });
+  const statusIds = new Set(data.statuses.statuses.map((s) => s.id));
+  for (const id of duplicates(data.statuses.statuses.map((s) => s.id))) {
+    add('statuses.json', id, 'id duplicado');
+  }
+  // Efeitos das Artes que usam status do statuses.json (guard_break e stun também).
+  for (const req of ['quebra_guarda', 'atordoado']) {
+    if (!statusIds.has(req)) add('statuses.json', req, 'status obrigatório ausente');
+  }
+  for (const art of data.arts.arts) {
+    for (const e of art.effects) {
+      if ('status' in e && !statusIds.has(e.status)) {
+        add('arts.json', art.id, `status "${e.status}" não existe em statuses.json`);
+      }
+    }
+  }
+  const enemies = data.enemies.enemies;
+  for (const id of duplicates(enemies.map((e) => e.id))) add('enemies.json', id, 'id duplicado');
+  for (const enemy of enemies) {
+    if (enemy.conchas[0] > enemy.conchas[1])
+      add('enemies.json', enemy.id, 'conchas [min, max] invertido');
+    for (const a of enemy.actions) {
+      if ('status' in a && a.status && !statusIds.has(a.status)) {
+        add('enemies.json', `${enemy.id}.${a.id}`, `status "${a.status}" não existe`);
+      }
+    }
+    if (!enemy.actions.some((a) => !a.when)) {
+      add('enemies.json', enemy.id, 'precisa de ao menos uma ação sem condição');
+    }
   }
   return issues;
 }

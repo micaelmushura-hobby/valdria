@@ -21,3 +21,22 @@ export function makeChar(classId = 'brigador', level = 1) {
     prog,
   );
 }
+
+import type { EnemiesFile, StatusesFile } from '../src/schemas';
+import type { BattleRules } from '../src/systems/battle/types';
+
+export const enemies = (BUNDLED_FILES['enemies.json'] as EnemiesFile).enemies;
+export const statuses = (BUNDLED_FILES['statuses.json'] as StatusesFile).statuses;
+
+export function enemy(id: string) {
+  const found = enemies.find((e) => e.id === id);
+  if (!found) throw new Error(id);
+  return found;
+}
+
+export const rules: BattleRules = {
+  prog,
+  statuses,
+  classById: cls,
+  artsByClass: (id) => arts.filter((a) => a.classId === id),
+};

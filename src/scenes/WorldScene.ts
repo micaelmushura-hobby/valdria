@@ -8,33 +8,32 @@ import { Data } from '../core/DataRegistry';
 import { events } from '../core/EventBus';
 import { GameState } from '../core/GameState';
 import { t } from '../core/i18n';
-import { getInput, type ActionEvent } from '../core/Input';
+import type { ActionEvent } from '../core/Input';
 import { Rng } from '../core/Rng';
 import { Walker } from '../entities/Walker';
 import { FACINGS, facingToward, stepFrom, type Facing } from '../systems/world/grid';
 import { isBlocked, objectsAt, parseTiledMap, type WorldMap } from '../systems/world/map';
-import {
-  advanceClock,
-  formatClock,
-  gameMinutesPerRealSecond,
-  isNight,
-} from '../systems/time/clock';
 import { hasFocus, pushFocus } from '../ui/focus';
 import { mountHud, type Hud } from '../ui/Hud';
 import { openMainMenu, type MainMenuOption } from '../ui/MainMenu';
 import { isTouchDevice, mountTouchControls } from '../ui/TouchControls';
 import { textureKeys } from '../utils/placeholders';
+import type { BattleReturn } from './BattleScene';
 import { DayNight } from './world/DayNight';
+import { EnemyController, rememberDefeat, type MapEnemy } from './world/EnemyController';
+import { startEncounter } from './world/encounters';
 import { startDialogue } from './world/dialogue';
 import { handleMenuOption } from './world/menuActions';
 import { setupCamera, startPosition } from './world/placement';
 import { NpcController } from './world/NpcController';
+import { PlayerControl } from './world/PlayerControl';
 import { openRestMenu } from './world/rest';
+import { WorldClock } from './world/WorldClock';
 
 const TILESET_KEY = 'tileset:placeholder';
 const mapKey = (id: string) => `map:${id}`;
 
-interface WorldInit {
+interface WorldInit extends Partial<BattleReturn> {
   /** Spawn nomeado do mapa (vindo de uma porta). */
   spawn?: string;
 }
@@ -43,15 +42,15 @@ export class WorldScene extends Phaser.Scene {
   private map!: WorldMap;
   private player!: Walker;
   private npcs!: NpcController;
+  private enemies!: EnemyController;
+  private graceMs = 0;
   private light!: DayNight;
   private hud!: Hud;
   private closers: (() => void)[] = [];
   private spawnName: string | undefined;
   private baseFocus: (e: ActionEvent) => void = () => undefined;
-  private lastDir: Facing | undefined;
-  private turnUntil = 0;
-  private minuteAcc = 0;
-  private night = false;
+  private control!: PlayerControl;
+  private clock!: WorldClock;
   private busy = false;
   /** Debug (dev): inverte o desbotado da região. Sobrevive a trocas de mapa. */
   private static debugFadeFlip = false;
@@ -62,10 +61,15 @@ export class WorldScene extends Phaser.Scene {
 
   init(data: WorldInit): void {
     this.spawnName = data.spawn;
+    this.graceMs = 0;
+    if (data.battle) {
+      this.graceMs = Data.battle().postBattleGraceMs;
+      if (data.battle.outcome === 'victory' && data.battle.mapEnemyKey) {
+        rememberDefeat(data.battle.mapEnemyKey);
+      }
+    }
     this.closers = [];
     this.busy = false;
-    this.lastDir = undefined;
-    this.minuteAcc = 0;
   }
 
   preload(): void {
@@ -99,22 +103,35 @@ export class WorldScene extends Phaser.Scene {
       start.facing,
       this.map.tileSize,
     );
+    this.control = new PlayerControl(this.player);
     this.saveLocation();
 
     const rng = new Rng(state.seedRoot).fork(`npc:${mapId}:${state.clock.day}`);
-    this.npcs = new NpcController(this, this.map, cfg, rng, (x, y) => this.walkable(x, y));
-    this.night = isNight(state.clock.minute, cfg.dayNight.nightStart, cfg.dayNight.nightEnd);
-    this.npcs.setNight(this.night);
+    this.npcs = new NpcController(
+      this,
+      this.map,
+      cfg,
+      rng,
+      (x, y) => this.walkable(x, y),
+      (flag) => Boolean(GameState.get().flags[flag]),
+    );
+    this.enemies = new EnemyController(
+      this,
+      this.map,
+      rng.fork('enemies'),
+      state.flags,
+      (x, y) => this.walkable(x, y) && !this.npcs.at(x, y),
+      this.graceMs,
+    );
 
     const region = Data.regionOfMap(mapId);
     const faded = region.fadedAtStart && !state.regionsRestored.includes(region.id);
     this.light = new DayNight(this, cfg, this.map.indoor, faded !== WorldScene.debugFadeFlip);
-    this.light.update(state.clock.minute);
     setupCamera(this.cameras.main, this.map, this.player.sprite);
 
     this.hud = mountHud(() => this.openMenu());
     this.hud.setPlace(t(`maps.${mapId}`));
-    this.refreshClock();
+    this.clock = new WorldClock(this.light, this.npcs, this.hud);
     if (isTouchDevice()) {
       document.body.classList.add('touch');
       this.closers.push(mountTouchControls(cfg.movement.touchRunHoldMs));
@@ -127,6 +144,7 @@ export class WorldScene extends Phaser.Scene {
       release();
       this.hud.destroy();
       this.npcs.destroy();
+      this.enemies.destroy();
     });
     this.cameras.main.fadeIn(cfg.transitions.fadeMs);
   }
@@ -135,9 +153,25 @@ export class WorldScene extends Phaser.Scene {
     GameState.addPlayTime(delta / 1000);
     const free = !this.busy && hasFocus(this.baseFocus);
     this.npcs.update(delta, !free);
+    const p = this.player;
+    const contact = this.enemies.update(delta, !free, {
+      x: p.tileX,
+      y: p.tileY,
+      facing: p.facing,
+      moving: p.moving,
+    });
+    if (contact && free) return this.fight(contact.enemy, contact.opening);
     if (!free) return;
-    this.tickClock(delta);
-    this.movePlayer(time, delta);
+    this.clock.tick(delta);
+    this.control.update(
+      time,
+      delta,
+      (x, y) => this.walkable(x, y) && !this.npcs.at(x, y) && !this.enemies.at(x, y),
+      () => {
+        this.saveLocation();
+        return this.checkWarp();
+      },
+    );
   }
 
   // ---------- Entrada ----------
@@ -145,41 +179,9 @@ export class WorldScene extends Phaser.Scene {
   private onAction(e: ActionEvent): void {
     if (this.busy) return;
     if ((FACINGS as readonly string[]).includes(e.action)) {
-      const dir = e.action as Facing;
-      this.lastDir = dir;
-      // Toque curto numa direção nova só vira o personagem.
-      if (!this.player.moving && dir !== this.player.facing) {
-        this.player.face(dir);
-        this.turnUntil = this.time.now + Data.world().movement.turnOnlyMs;
-      }
+      this.control.onDirection(e.action as Facing, this.time.now);
     } else if (e.action === 'confirm' && !e.repeat) this.interact();
     else if (e.action === 'menu') this.openMenu();
-  }
-
-  private heldDirection(): Facing | undefined {
-    const input = getInput();
-    if (this.lastDir && input.isDown(this.lastDir)) return this.lastDir;
-    return FACINGS.find((f) => input.isDown(f));
-  }
-
-  private movePlayer(time: number, delta: number): void {
-    const move = Data.world().movement;
-    const speed = getInput().isDown('run') ? move.runTilesPerSec : move.walkTilesPerSec;
-    const wasMoving = this.player.moving;
-    if (this.player.update(delta / 1000, speed)) {
-      this.saveLocation();
-      if (this.checkWarp()) return;
-    }
-    if (this.player.moving) return;
-    const dir = this.heldDirection();
-    if (!dir) return;
-    if (!wasMoving && dir !== this.player.facing) {
-      this.player.face(dir);
-      this.turnUntil = time + move.turnOnlyMs;
-      return;
-    }
-    if (!wasMoving && time < this.turnUntil) return;
-    this.player.tryStep(dir, (x, y) => this.walkable(x, y) && !this.npcs.at(x, y));
   }
 
   /** Livre de paredes e do jogador (NPCs checam uns aos outros à parte). */
@@ -204,6 +206,8 @@ export class WorldScene extends Phaser.Scene {
   private interact(): void {
     if (this.player.moving) return;
     const front = stepFrom(this.player.tileX, this.player.tileY, this.player.facing);
+    const foe = this.enemies.at(front.x, front.y);
+    if (foe) return this.fight(foe, 'advantage');
     const npc = this.npcs.at(front.x, front.y);
     if (npc) {
       if (npc.def.turnToPlayer && !npc.walker.moving) {
@@ -219,8 +223,14 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
+  private fight(enemy: MapEnemy, opening: 'advantage' | 'disadvantage' | undefined): void {
+    if (this.busy) return;
+    this.busy = true;
+    startEncounter(this, enemy, opening);
+  }
+
   private talk(dialogueId: string): void {
-    this.open((close) => startDialogue(dialogueId, this.night, close));
+    this.open((close) => startDialogue(dialogueId, this.clock.night, close));
   }
 
   private rest(): void {
@@ -229,7 +239,7 @@ export class WorldScene extends Phaser.Scene {
       open: (opener) => this.open(opener),
       onDone: () => {
         this.busy = false;
-        this.onClockJump();
+        this.clock.jump();
       },
     });
   }
@@ -252,36 +262,6 @@ export class WorldScene extends Phaser.Scene {
       this.scene.restart({ spawn } satisfies WorldInit),
     );
     return true;
-  }
-
-  // ---------- Relógio ----------
-
-  private tickClock(delta: number): void {
-    this.minuteAcc +=
-      (delta / 1000) * gameMinutesPerRealSecond(Data.progression().clock.realMinutesPerGameDay);
-    if (this.minuteAcc < 1) return;
-    const whole = Math.floor(this.minuteAcc);
-    this.minuteAcc -= whole;
-    GameState.setClock(advanceClock(GameState.get().clock, whole));
-    this.onClockJump();
-  }
-
-  /** Atualiza luz, NPCs e HUD depois de o relógio mudar. */
-  private onClockJump(): void {
-    const { minute } = GameState.get().clock;
-    const dn = Data.world().dayNight;
-    this.light.update(minute);
-    const night = isNight(minute, dn.nightStart, dn.nightEnd);
-    if (night !== this.night) {
-      this.night = night;
-      this.npcs.setNight(night);
-    }
-    this.refreshClock();
-  }
-
-  private refreshClock(): void {
-    const { day, minute } = GameState.get().clock;
-    this.hud.setClock(day, formatClock(minute));
   }
 
   // ---------- Menus ----------
@@ -307,7 +287,7 @@ export class WorldScene extends Phaser.Scene {
       open: (opener: (close: () => void) => () => void) => this.open(opener),
       closeMenu,
       toTitle: () => this.scene.start(SCENE_KEYS.title),
-      onClockJump: () => this.onClockJump(),
+      onClockJump: () => this.clock.jump(),
       toggleFade: () => this.toggleDebugFade(),
     });
   }

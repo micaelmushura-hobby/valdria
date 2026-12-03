@@ -2,7 +2,12 @@ import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH, SCENE_KEYS } from '../constants';
 import { Data } from '../core/DataRegistry';
 import { t } from '../core/i18n';
-import { generatePlaceholderTextures, npcSpecs, placeholderSpecs } from '../utils/placeholders';
+import {
+  enemySpecs,
+  generatePlaceholderTextures,
+  npcSpecs,
+  placeholderSpecs,
+} from '../utils/placeholders';
 
 /** Barra de carregamento + geração dos placeholders. */
 export class PreloadScene extends Phaser.Scene {
@@ -39,6 +44,7 @@ export class PreloadScene extends Phaser.Scene {
       placeholderSpecs(Data.classes({ includeSecret: true })),
     );
     generatePlaceholderTextures(this.textures, npcSpecs(Data.all.npcs.npcs));
+    generatePlaceholderTextures(this.textures, enemySpecs(Data.all.enemies.enemies));
     this.scene.start(SCENE_KEYS.title);
   }
 }

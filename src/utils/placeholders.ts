@@ -39,6 +39,8 @@ export const ENEMY_COLOR = '#8a8a8a';
 export const textureKeys = {
   mapChar: (classId: string) => `ph-char-${classId}`,
   npc: (npcId: string) => `ph-npc-${npcId}`,
+  enemyOf: (enemyId: string) => `ph-enemy-${enemyId}`,
+  mapEnemy: (enemyId: string) => `ph-mapenemy-${enemyId}`,
   battleChar: (classId: string) => `ph-battle-${classId}`,
   enemy: 'ph-enemy',
   tile: (type: string) => `ph-tile-${type}`,
@@ -90,6 +92,31 @@ export function npcSpecs(
     color: n.color,
     letter: npcLetter(n.name),
   }));
+}
+
+/** Cinza com a mesma luminosidade (inimigo desbotado no mapa). */
+export function grayOf(hex: string): string {
+  const n = parseInt(hex.slice(1), 16);
+  const l = Math.round(0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255));
+  const h = l.toString(16).padStart(2, '0');
+  return `#${h}${h}${h}`;
+}
+
+/** Inimigos: círculo colorido na batalha e personagem 16×16 (cinza se desbotado) no mapa. */
+export function enemySpecs(
+  list: readonly { id: string; name: string; color: string; size: number; faded: boolean }[],
+): PlaceholderSpec[] {
+  return list.flatMap((e): PlaceholderSpec[] => [
+    { kind: 'enemy', key: textureKeys.enemyOf(e.id), size: e.size, color: e.color },
+    {
+      kind: 'walker',
+      key: textureKeys.mapEnemy(e.id),
+      width: 16,
+      height: 16,
+      color: e.faded ? grayOf(e.color) : e.color,
+      letter: e.name.charAt(0).toUpperCase(),
+    },
+  ]);
 }
 
 /** Um quadro de personagem olhando para `facing` (olhos indicam a direção). */
@@ -144,9 +171,15 @@ function draw(ctx: CanvasRenderingContext2D, spec: PlaceholderSpec): void {
     ctx.beginPath();
     ctx.arc(s / 2, s / 2, s / 2 - 1, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = '#1b1b1b';
+    ctx.lineWidth = 1;
+    ctx.stroke();
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(Math.round(s * 0.3), Math.round(s * 0.38), 4, 4);
     ctx.fillRect(Math.round(s * 0.58), Math.round(s * 0.38), 4, 4);
+    ctx.fillStyle = '#1b1b1b';
+    ctx.fillRect(Math.round(s * 0.3) + 1, Math.round(s * 0.38) + 1, 2, 2);
+    ctx.fillRect(Math.round(s * 0.58) + 1, Math.round(s * 0.38) + 1, 2, 2);
   } else {
     ctx.fillStyle = spec.color;
     ctx.fillRect(0, 0, spec.size, spec.size);

@@ -10,4 +10,5 @@ export const SCENE_KEYS = {
   title: 'Title',
   create: 'CharacterCreate',
   world: 'World',
+  battle: 'Battle',
 } as const;

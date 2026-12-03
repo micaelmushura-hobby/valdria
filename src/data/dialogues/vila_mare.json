@@ -7,51 +7,178 @@
         "check": {
           "type": "branch",
           "cases": [
-            { "if": { "time": "night" }, "next": "night" },
-            { "if": { "flag": "vila.zeca_rede", "eq": "sim" }, "next": "sim" },
-            { "if": { "flag": "vila.zeca_rede", "eq": "nao" }, "next": "nao" }
+            {
+              "if": {
+                "time": "night"
+              },
+              "next": "night"
+            },
+            {
+              "if": {
+                "flag": "vila.zeca_rede",
+                "eq": "sim"
+              },
+              "next": "sim"
+            },
+            {
+              "if": {
+                "flag": "vila.zeca_rede",
+                "eq": "nao"
+              },
+              "next": "nao"
+            }
           ],
           "else": "hello"
         },
-        "hello": { "type": "line", "speaker": "celeste", "text": { "m": "Bom dia, meu filho. O Zeca passou cedinho te procurando. Tá lá no cais.", "f": "Bom dia, minha filha. O Zeca passou cedinho te procurando. Tá lá no cais." }, "next": "hello2" },
-        "hello2": { "type": "line", "speaker": "celeste", "text": "Leva um casaco. O vento do mar anda frio esses dias." },
-        "sim": { "type": "line", "speaker": "celeste", "text": "O Zeca passou aqui todo contente. Disse que você tem mão boa pra rede, igual sua mãe tinha." },
-        "nao": { "type": "line", "speaker": "celeste", "text": "O Zeca passou aqui meio jururu… Gente daqui se ajuda, {player}. Pensa nisso." },
-        "night": { "type": "line", "speaker": "celeste", "text": "Já tá tarde. A cama tá arrumada, descansa um pouco." }
+        "hello": {
+          "type": "line",
+          "speaker": "celeste",
+          "text": {
+            "m": "Bom dia, meu filho. O Zeca passou cedinho te procurando. Tá lá no cais.",
+            "f": "Bom dia, minha filha. O Zeca passou cedinho te procurando. Tá lá no cais."
+          },
+          "next": "hello2"
+        },
+        "hello2": {
+          "type": "line",
+          "speaker": "celeste",
+          "text": "Leva um casaco. O vento do mar anda frio esses dias."
+        },
+        "sim": {
+          "type": "line",
+          "speaker": "celeste",
+          "text": "O Zeca passou aqui todo contente. Disse que você tem mão boa pra rede, igual sua mãe tinha."
+        },
+        "nao": {
+          "type": "line",
+          "speaker": "celeste",
+          "text": "O Zeca passou aqui meio jururu… Gente daqui se ajuda, {player}. Pensa nisso."
+        },
+        "night": {
+          "type": "line",
+          "speaker": "celeste",
+          "text": "Já tá tarde. A cama tá arrumada, descansa um pouco."
+        }
       }
     },
     "zeca": {
-      "start": "check",
+      "start": "pirata_check",
       "nodes": {
         "check": {
           "type": "branch",
           "cases": [
-            { "if": { "flag": "vila.zeca_rede", "eq": "sim" }, "next": "thanks" },
-            { "if": { "flag": "vila.zeca_rede", "eq": "nao" }, "next": "sulk" }
+            {
+              "if": {
+                "flag": "vila.zeca_rede",
+                "eq": "sim"
+              },
+              "next": "thanks"
+            },
+            {
+              "if": {
+                "flag": "vila.zeca_rede",
+                "eq": "nao"
+              },
+              "next": "sulk"
+            }
           ],
           "else": "ask"
         },
-        "ask": { "type": "line", "speaker": "zeca", "text": "Ô, {player}! A rede rasgou de novo no recife. Rasgo do tamanho de um bote.", "next": "ask2" },
+        "ask": {
+          "type": "line",
+          "speaker": "zeca",
+          "text": "Ô, {player}! A rede rasgou de novo no recife. Rasgo do tamanho de um bote.",
+          "next": "ask2"
+        },
         "ask2": {
           "type": "choice",
           "speaker": "zeca",
           "text": "Me dá uma mão pra remendar amanhã cedo?",
           "options": [
-            { "text": "Claro, Zeca.", "set": { "vila.zeca_rede": "sim" }, "next": "yes" },
-            { "text": "Hoje não dá.", "set": { "vila.zeca_rede": "nao" }, "next": "no" }
+            {
+              "text": "Claro, Zeca.",
+              "set": {
+                "vila.zeca_rede": "sim"
+              },
+              "next": "yes"
+            },
+            {
+              "text": "Hoje não dá.",
+              "set": {
+                "vila.zeca_rede": "nao"
+              },
+              "next": "no"
+            }
           ]
         },
-        "yes": { "type": "line", "speaker": "zeca", "text": "Isso! Sabia que podia contar com você. Traz agulha e paciência." },
-        "no": { "type": "line", "speaker": "zeca", "text": "Tá certo… eu me viro sozinho. Sempre me virei." },
-        "thanks": { "type": "line", "speaker": "zeca", "text": "Amanhã cedo, hein? A maré não espera ninguém." },
+        "yes": {
+          "type": "line",
+          "speaker": "zeca",
+          "text": "Isso! Sabia que podia contar com você. Traz agulha e paciência."
+        },
+        "no": {
+          "type": "line",
+          "speaker": "zeca",
+          "text": "Tá certo… eu me viro sozinho. Sempre me virei."
+        },
+        "thanks": {
+          "type": "line",
+          "speaker": "zeca",
+          "text": "Amanhã cedo, hein? A maré não espera ninguém."
+        },
         "sulk": {
           "type": "choice",
           "speaker": "zeca",
           "text": "Mudou de ideia sobre a rede?",
           "options": [
-            { "text": "Mudei. Eu ajudo.", "set": { "vila.zeca_rede": "sim" }, "next": "yes" },
-            { "text": "Ainda não.", "next": "no" }
+            {
+              "text": "Mudei. Eu ajudo.",
+              "set": {
+                "vila.zeca_rede": "sim"
+              },
+              "next": "yes"
+            },
+            {
+              "text": "Ainda não.",
+              "next": "no"
+            }
           ]
+        },
+        "pirata_check": {
+          "type": "branch",
+          "cases": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "prologo.pirata"
+                  },
+                  {
+                    "not": {
+                      "flag": "vila.zeca_pirata"
+                    }
+                  }
+                ]
+              },
+              "next": "pirata_thanks"
+            }
+          ],
+          "else": "check"
+        },
+        "pirata_thanks": {
+          "type": "line",
+          "speaker": "zeca",
+          "text": "{player}! O Pirata voltou ao normal! Ele tava cinza, rosnando pra mim… e agora olha ele aí, abanando o rabo.",
+          "set": {
+            "vila.zeca_pirata": true
+          },
+          "next": "pirata_thanks2"
+        },
+        "pirata_thanks2": {
+          "type": "line",
+          "speaker": "zeca",
+          "text": "Não sei o que você fez. Mas obrigado. De coração.",
+          "next": "check"
         }
       }
     },
@@ -61,71 +188,197 @@
         "check": {
           "type": "branch",
           "cases": [
-            { "if": { "flag": "vila.zeca_rede", "eq": "sim" }, "next": "sim" },
-            { "if": { "flag": "vila.zeca_rede", "eq": "nao" }, "next": "nao" }
+            {
+              "if": {
+                "flag": "vila.zeca_rede",
+                "eq": "sim"
+              },
+              "next": "sim"
+            },
+            {
+              "if": {
+                "flag": "vila.zeca_rede",
+                "eq": "nao"
+              },
+              "next": "nao"
+            }
           ],
           "else": "hello"
         },
-        "hello": { "type": "line", "speaker": "lurdes", "text": "Mercadinho fechado pra balanço. O barco de mantimentos atrasou de novo." },
-        "sim": { "type": "line", "speaker": "lurdes", "text": { "m": "Soube que você vai ajudar o Zeca com a rede. Bom rapaz. Ainda tem gente boa nessa vila.", "f": "Soube que você vai ajudar o Zeca com a rede. Boa moça. Ainda tem gente boa nessa vila." } },
-        "nao": { "type": "line", "speaker": "lurdes", "text": "O Zeca passou aqui reclamando que ninguém ajuda ele com a rede… Não foi você, né?" }
+        "hello": {
+          "type": "line",
+          "speaker": "lurdes",
+          "text": "Mercadinho fechado pra balanço. O barco de mantimentos atrasou de novo."
+        },
+        "sim": {
+          "type": "line",
+          "speaker": "lurdes",
+          "text": {
+            "m": "Soube que você vai ajudar o Zeca com a rede. Bom rapaz. Ainda tem gente boa nessa vila.",
+            "f": "Soube que você vai ajudar o Zeca com a rede. Boa moça. Ainda tem gente boa nessa vila."
+          }
+        },
+        "nao": {
+          "type": "line",
+          "speaker": "lurdes",
+          "text": "O Zeca passou aqui reclamando que ninguém ajuda ele com a rede… Não foi você, né?"
+        }
       }
     },
     "tonho": {
       "start": "a",
       "nodes": {
-        "a": { "type": "line", "speaker": "tonho", "text": "Você viu? Uma gaivota lá no cais ficou cinzinha. Cinza de tudo, até o bico!", "next": "b" },
-        "b": { "type": "line", "speaker": "tonho", "text": "Minha mãe disse que é coisa da minha cabeça. Não é não." }
+        "a": {
+          "type": "line",
+          "speaker": "tonho",
+          "text": "Você viu? Uma gaivota lá no cais ficou cinzinha. Cinza de tudo, até o bico!",
+          "next": "b"
+        },
+        "b": {
+          "type": "line",
+          "speaker": "tonho",
+          "text": "Minha mãe disse que é coisa da minha cabeça. Não é não."
+        }
       }
     },
     "cida": {
       "start": "check",
       "nodes": {
-        "check": { "type": "branch", "cases": [{ "if": { "time": "night" }, "next": "night" }], "else": "day" },
-        "day": { "type": "line", "speaker": "cida", "text": "Acendo uma vela por dia pra quem anda esquecendo das coisas. Ultimamente as velas não dão conta." },
-        "night": { "type": "line", "speaker": "cida", "text": "De noite a capela fica tão quieta que dá pra ouvir o mar respirando." }
+        "check": {
+          "type": "branch",
+          "cases": [
+            {
+              "if": {
+                "time": "night"
+              },
+              "next": "night"
+            }
+          ],
+          "else": "day"
+        },
+        "day": {
+          "type": "line",
+          "speaker": "cida",
+          "text": "Acendo uma vela por dia pra quem anda esquecendo das coisas. Ultimamente as velas não dão conta."
+        },
+        "night": {
+          "type": "line",
+          "speaker": "cida",
+          "text": "De noite a capela fica tão quieta que dá pra ouvir o mar respirando."
+        }
       }
     },
     "amaro": {
       "start": "a",
-      "nodes": { "a": { "type": "line", "speaker": "amaro", "text": "…" } }
+      "nodes": {
+        "a": {
+          "type": "line",
+          "speaker": "amaro",
+          "text": "…"
+        }
+      }
     },
     "joca": {
       "start": "a",
       "nodes": {
-        "a": { "type": "line", "speaker": "joca", "text": "Shh. A noite é quando o mar devolve as coisas.", "next": "b" },
+        "a": {
+          "type": "line",
+          "speaker": "joca",
+          "text": "Shh. A noite é quando o mar devolve as coisas.",
+          "next": "b"
+        },
         "b": {
           "type": "choice",
           "speaker": "joca",
           "text": "Quer perguntar alguma coisa?",
           "options": [
-            { "text": "O que o senhor pesca?", "next": "fish" },
-            { "text": "Boa pesca.", "next": "bye" }
+            {
+              "text": "O que o senhor pesca?",
+              "next": "fish"
+            },
+            {
+              "text": "Boa pesca.",
+              "next": "bye"
+            }
           ]
         },
-        "fish": { "type": "line", "speaker": "joca", "text": "Lembrança. A maioria vem rasgada, mas de vez em quando vem uma inteira." },
-        "bye": { "type": "line", "speaker": "joca", "text": "Vai com calma. De noite o cais escorrega." }
+        "fish": {
+          "type": "line",
+          "speaker": "joca",
+          "text": "Lembrança. A maioria vem rasgada, mas de vez em quando vem uma inteira."
+        },
+        "bye": {
+          "type": "line",
+          "speaker": "joca",
+          "text": "Vai com calma. De noite o cais escorrega."
+        }
       }
     },
     "placa_mercadinho": {
       "start": "a",
-      "nodes": { "a": { "type": "line", "speaker": "narrator", "text": "Mercadinho da Lurdes — \"Fechado. Volto já.\"" } }
+      "nodes": {
+        "a": {
+          "type": "line",
+          "speaker": "narrator",
+          "text": "Mercadinho da Lurdes — \"Fechado. Volto já.\""
+        }
+      }
     },
     "placa_igreja": {
       "start": "a",
-      "nodes": { "a": { "type": "line", "speaker": "narrator", "text": "Capelinha da Maré. A porta está fechada, mas tem uma vela acesa lá dentro." } }
+      "nodes": {
+        "a": {
+          "type": "line",
+          "speaker": "narrator",
+          "text": "Capelinha da Maré. A porta está fechada, mas tem uma vela acesa lá dentro."
+        }
+      }
     },
     "casa_zeca": {
       "start": "a",
-      "nodes": { "a": { "type": "line", "speaker": "narrator", "text": "Casa do Zeca. Cheiro de peixe e de tinta de barco." } }
+      "nodes": {
+        "a": {
+          "type": "line",
+          "speaker": "narrator",
+          "text": "Casa do Zeca. Cheiro de peixe e de tinta de barco."
+        }
+      }
     },
     "farol_porta": {
       "start": "a",
-      "nodes": { "a": { "type": "line", "speaker": "narrator", "text": "A porta do farol está trancada." } }
+      "nodes": {
+        "a": {
+          "type": "line",
+          "speaker": "narrator",
+          "text": "A porta do farol está trancada."
+        }
+      }
     },
     "placa_estrada": {
       "start": "a",
-      "nodes": { "a": { "type": "line", "speaker": "narrator", "text": "Estrada das Salinas → \"A ponte caiu com a chuva. Aguardem o conserto.\"" } }
+      "nodes": {
+        "a": {
+          "type": "line",
+          "speaker": "narrator",
+          "text": "Estrada das Salinas → \"A ponte caiu com a chuva. Aguardem o conserto.\""
+        }
+      }
+    },
+    "pirata": {
+      "start": "a",
+      "nodes": {
+        "a": {
+          "type": "line",
+          "speaker": "pirata",
+          "text": "Au! Au!",
+          "next": "b"
+        },
+        "b": {
+          "type": "line",
+          "speaker": "narrator",
+          "text": "O Pirata abana o rabo e encosta o focinho na sua mão. O pelo está quente de sol de novo."
+        }
+      }
     }
   }
 }

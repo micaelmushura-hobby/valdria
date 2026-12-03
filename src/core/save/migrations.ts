@@ -23,6 +23,23 @@ export const migrations: Readonly<Record<number, Migration>> = {
       location: { ...loc, mapId: V1_DEFAULT_MAP, x: -1, y: -1 },
     };
   },
+  /**
+   * v2 → v3 (Marco 3): `lastRest`, para onde a derrota leva. Saves antigos
+   * apontam para a casa da avó (spawn "default").
+   */
+  2: (data) => {
+    const loc = (data.location ?? {}) as Record<string, unknown>;
+    return {
+      ...data,
+      lastRest: {
+        regionId: loc.regionId ?? 'vila_mare',
+        mapId: V1_DEFAULT_MAP,
+        x: -1,
+        y: -1,
+        facing: 'down',
+      },
+    };
+  },
 };
 
 export class SaveVersionError extends Error {

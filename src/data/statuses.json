@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "statuses": [
+    { "id": "desbotando", "name": "Desbotando", "duration": 3, "dotPct": 0.05, "noImpetus": true },
+    { "id": "esquecido", "name": "Esquecido", "duration": 2, "commandDelta": -1 },
+    { "id": "apatia", "name": "Apatia", "duration": 2, "skipChance": 0.3 },
+    { "id": "queimado", "name": "Queimado", "duration": 3, "dotPct": 0.06 },
+    { "id": "encharcado", "name": "Encharcado", "duration": 3, "velMult": 0.8, "addWeakness": "vento" },
+    { "id": "quebra_guarda", "name": "Quebra-Guarda", "duration": 2, "defMult": 0.85, "maxStacks": 2 },
+    { "id": "animo", "name": "Ânimo", "duration": 3, "buff": true, "atkMult": 1.2 },
+    { "id": "abrigo", "name": "Abrigo", "duration": 3, "buff": true, "damageTakenMult": 0.7 },
+    { "id": "esquiva_alta", "name": "Esquiva Alta", "duration": 2, "buff": true, "evasionAdd": 30 },
+    { "id": "atordoado", "name": "Atordoado", "duration": 1, "skipChance": 1 }
+  ]
+}

@@ -8,7 +8,7 @@ export type Facing = 'up' | 'down' | 'left' | 'right';
 type PropValue = string | number | boolean;
 
 export interface BuilderObject {
-  type: 'spawn' | 'warp' | 'npc' | 'sign' | 'rest';
+  type: 'spawn' | 'warp' | 'npc' | 'sign' | 'rest' | 'enemy';
   name?: string;
   x: number;
   y: number;

@@ -4,6 +4,7 @@ import { PreloadScene } from './scenes/PreloadScene';
 import { TitleScene } from './scenes/TitleScene';
 import { CharacterCreateScene } from './scenes/CharacterCreateScene';
 import { WorldScene } from './scenes/WorldScene';
+import { BattleScene } from './scenes/BattleScene';
 import { GAME_HEIGHT, GAME_WIDTH } from './constants';
 
 export function createGameConfig(parent: HTMLElement): Phaser.Types.Core.GameConfig {
@@ -23,6 +24,6 @@ export function createGameConfig(parent: HTMLElement): Phaser.Types.Core.GameCon
     input: { activePointers: 3 },
     disableContextMenu: true,
     banner: false,
-    scene: [BootScene, PreloadScene, TitleScene, CharacterCreateScene, WorldScene],
+    scene: [BootScene, PreloadScene, TitleScene, CharacterCreateScene, WorldScene, BattleScene],
   };
 }

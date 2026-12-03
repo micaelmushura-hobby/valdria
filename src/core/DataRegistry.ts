@@ -7,12 +7,18 @@ import artsJson from '../data/arts.json';
 import classesJson from '../data/classes.json';
 import i18nPtBr from '../data/i18n/pt-BR.json';
 import newGameJson from '../data/newgame.json';
+import battleJson from '../data/battle.json';
 import dialoguesVilaMare from '../data/dialogues/vila_mare.json';
+import enemiesJson from '../data/enemies.json';
 import npcsJson from '../data/npcs.json';
 import progressionJson from '../data/progression.json';
 import regionsJson from '../data/regions.json';
+import statusesJson from '../data/statuses.json';
 import worldJson from '../data/world.json';
 import type {
+  BattleFile,
+  EnemyDef,
+  StatusDef,
   DialogueDef,
   NpcDef,
   RegionDef,
@@ -37,6 +43,9 @@ export const BUNDLED_FILES: Readonly<Record<string, unknown>> = {
   'regions.json': regionsJson,
   'npcs.json': npcsJson,
   'dialogues/vila_mare.json': dialoguesVilaMare,
+  'enemies.json': enemiesJson,
+  'statuses.json': statusesJson,
+  'battle.json': battleJson,
 };
 
 export class DataValidationError extends Error {
@@ -114,6 +123,19 @@ export const Data = {
     const found = get().npcs.npcs.find((n) => n.id === id);
     if (!found) throw new Error(`NPC desconhecido: ${id}`);
     return found;
+  },
+  enemy(id: string): EnemyDef {
+    const found = get().enemies.enemies.find((e) => e.id === id);
+    if (!found) throw new Error(`Inimigo desconhecido: ${id}`);
+    return found;
+  },
+  status(id: string): StatusDef {
+    const found = get().statuses.statuses.find((s) => s.id === id);
+    if (!found) throw new Error(`Status desconhecido: ${id}`);
+    return found;
+  },
+  battle(): BattleFile {
+    return get().battle;
   },
   dialogue(id: string): DialogueDef {
     const found = get().dialogues[id];
