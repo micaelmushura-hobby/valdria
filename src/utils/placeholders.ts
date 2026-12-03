@@ -13,8 +13,12 @@ export interface CharacterLike {
   color: string;
 }
 
+/** Ordem dos quadros das texturas de personagem no mapa (um por direção). */
+export const WALKER_FRAMES = ['down', 'up', 'left', 'right'] as const;
+
 export type PlaceholderSpec =
   | { kind: 'character'; key: string; width: number; height: number; color: string; letter: string }
+  | { kind: 'walker'; key: string; width: number; height: number; color: string; letter: string }
   | { kind: 'enemy'; key: string; size: number; color: string }
   | { kind: 'tile'; key: string; size: number; color: string };
 
@@ -34,6 +38,7 @@ export const ENEMY_COLOR = '#8a8a8a';
 
 export const textureKeys = {
   mapChar: (classId: string) => `ph-char-${classId}`,
+  npc: (npcId: string) => `ph-npc-${npcId}`,
   battleChar: (classId: string) => `ph-battle-${classId}`,
   enemy: 'ph-enemy',
   tile: (type: string) => `ph-tile-${type}`,
@@ -44,7 +49,7 @@ export function placeholderSpecs(classes: readonly CharacterLike[]): Placeholder
   for (const c of classes) {
     const letter = c.name.m.charAt(0).toUpperCase();
     specs.push({
-      kind: 'character',
+      kind: 'walker',
       key: textureKeys.mapChar(c.id),
       ...CHAR_SIZE,
       color: c.color,
@@ -66,9 +71,60 @@ export function placeholderSpecs(classes: readonly CharacterLike[]): Placeholder
   return specs;
 }
 
+/** Inicial de um NPC, sem o tratamento ("Dona Celeste" → "C"). */
+export function npcLetter(name: string): string {
+  return name
+    .replace(/^(Dona|Seu)\s+/, '')
+    .charAt(0)
+    .toUpperCase();
+}
+
+/** Texturas dos NPCs: cor própria + inicial do nome. */
+export function npcSpecs(
+  npcs: readonly { id: string; name: string; color: string }[],
+): PlaceholderSpec[] {
+  return npcs.map((n) => ({
+    kind: 'walker',
+    key: textureKeys.npc(n.id),
+    ...CHAR_SIZE,
+    color: n.color,
+    letter: npcLetter(n.name),
+  }));
+}
+
+/** Um quadro de personagem olhando para `facing` (olhos indicam a direção). */
+function drawWalkerFrame(
+  ctx: CanvasRenderingContext2D,
+  ox: number,
+  spec: Extract<PlaceholderSpec, { kind: 'walker' }>,
+  facing: (typeof WALKER_FRAMES)[number],
+): void {
+  const { width: w, height: h } = spec;
+  ctx.fillStyle = spec.color;
+  ctx.fillRect(ox + 1, 0, w - 2, h - 1);
+  ctx.fillStyle = 'rgba(0,0,0,0.3)';
+  ctx.fillRect(ox + 1, h - 4, w - 2, 3);
+  ctx.strokeStyle = '#1b1b1b';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(ox + 1.5, 0.5, w - 3, h - 2);
+  // Rosto: olhos para baixo/lados; de costas, só o "cabelo".
+  ctx.fillStyle = '#1b1b1b';
+  if (facing === 'up') ctx.fillRect(ox + 3, 2, w - 6, 5);
+  else if (facing === 'down') {
+    ctx.fillRect(ox + 5, 5, 2, 2);
+    ctx.fillRect(ox + w - 7, 5, 2, 2);
+  } else ctx.fillRect(facing === 'left' ? ox + 3 : ox + w - 5, 5, 2, 2);
+  ctx.font = 'bold 9px monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(spec.letter, ox + w / 2, h / 2 + 3);
+}
+
 function draw(ctx: CanvasRenderingContext2D, spec: PlaceholderSpec): void {
   ctx.imageSmoothingEnabled = false;
-  if (spec.kind === 'character') {
+  if (spec.kind === 'walker') {
+    WALKER_FRAMES.forEach((f, i) => drawWalkerFrame(ctx, i * spec.width, spec, f));
+  } else if (spec.kind === 'character') {
     const { width: w, height: h } = spec;
     ctx.fillStyle = spec.color;
     ctx.fillRect(0, 0, w, h);
@@ -107,11 +163,13 @@ export function generatePlaceholderTextures(
 ): void {
   for (const spec of specs) {
     if (textures.exists(spec.key)) continue;
-    const w = spec.kind === 'character' ? spec.width : spec.size;
-    const h = spec.kind === 'character' ? spec.height : spec.size;
-    const tex = textures.createCanvas(spec.key, w, h);
+    const frames = spec.kind === 'walker' ? WALKER_FRAMES.length : 1;
+    const w = spec.kind === 'character' || spec.kind === 'walker' ? spec.width : spec.size;
+    const h = spec.kind === 'character' || spec.kind === 'walker' ? spec.height : spec.size;
+    const tex = textures.createCanvas(spec.key, w * frames, h);
     if (!tex) continue;
     draw(tex.getContext(), spec);
+    if (spec.kind === 'walker') WALKER_FRAMES.forEach((f, i) => tex.add(f, 0, i * w, 0, w, h));
     tex.refresh();
   }
 }

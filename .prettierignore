@@ -6,3 +6,4 @@ package-lock.json
 # os dados são conferidos por `npm run validate`.
 *.md
 src/data
+public/assets/maps

@@ -83,6 +83,23 @@ export const GameState = {
     return next;
   },
 
+  setFlags(changes: Record<string, boolean | number | string>): void {
+    const s = GameState.get();
+    state = { ...s, flags: { ...s.flags, ...changes } };
+    events.emit('flags:changed', { changes });
+  },
+
+  setLocation(location: GameStateData['location']): void {
+    state = { ...GameState.get(), location: { ...location } };
+  },
+
+  setClock(clock: GameStateData['clock']): void {
+    const s = GameState.get();
+    if (s.clock.day === clock.day && s.clock.minute === clock.minute) return;
+    state = { ...s, clock: { ...clock } };
+    events.emit('clock:changed', { ...clock });
+  },
+
   addPlayTime(seconds: number): void {
     if (!state || seconds <= 0) return;
     state = { ...state, playTimeSec: state.playTimeSec + seconds };

@@ -1,0 +1,4 @@
+{
+  "version": 1,
+  "regions": [{ "id": "vila_mare", "maps": ["vila_mare", "casa_avo"], "fadedAtStart": false }]
+}

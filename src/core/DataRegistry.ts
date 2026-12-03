@@ -7,8 +7,16 @@ import artsJson from '../data/arts.json';
 import classesJson from '../data/classes.json';
 import i18nPtBr from '../data/i18n/pt-BR.json';
 import newGameJson from '../data/newgame.json';
+import dialoguesVilaMare from '../data/dialogues/vila_mare.json';
+import npcsJson from '../data/npcs.json';
 import progressionJson from '../data/progression.json';
+import regionsJson from '../data/regions.json';
+import worldJson from '../data/world.json';
 import type {
+  DialogueDef,
+  NpcDef,
+  RegionDef,
+  WorldFile,
   ArtDef,
   ClassDef,
   DataIssue,
@@ -16,7 +24,7 @@ import type {
   NewGameFile,
   ProgressionFile,
 } from '../schemas';
-import { validateGameData } from '../schemas';
+import { assembleGameData, validateGameData } from '../schemas';
 
 /** Os arquivos embutidos, com o mesmo caminho usado em DATA_SCHEMAS. */
 export const BUNDLED_FILES: Readonly<Record<string, unknown>> = {
@@ -25,6 +33,10 @@ export const BUNDLED_FILES: Readonly<Record<string, unknown>> = {
   'progression.json': progressionJson,
   'newgame.json': newGameJson,
   'i18n/pt-BR.json': i18nPtBr,
+  'world.json': worldJson,
+  'regions.json': regionsJson,
+  'npcs.json': npcsJson,
+  'dialogues/vila_mare.json': dialoguesVilaMare,
 };
 
 export class DataValidationError extends Error {
@@ -49,13 +61,7 @@ export function initData(
     const issues = validateGameData(files);
     if (issues.length > 0) throw new DataValidationError(issues);
   }
-  data = {
-    classes: files['classes.json'] as GameData['classes'],
-    arts: files['arts.json'] as GameData['arts'],
-    progression: files['progression.json'] as GameData['progression'],
-    newGame: files['newgame.json'] as GameData['newGame'],
-    i18n: files['i18n/pt-BR.json'] as GameData['i18n'],
-  };
+  data = assembleGameData(files);
   return data;
 }
 
@@ -90,6 +96,29 @@ export const Data = {
   },
   newGame(): NewGameFile {
     return get().newGame;
+  },
+  world(): WorldFile {
+    return get().world;
+  },
+  region(id: string): RegionDef {
+    const found = get().regions.regions.find((r) => r.id === id);
+    if (!found) throw new Error(`Região desconhecida: ${id}`);
+    return found;
+  },
+  regionOfMap(mapId: string): RegionDef {
+    const found = get().regions.regions.find((r) => r.maps.includes(mapId));
+    if (!found) throw new Error(`Mapa sem região: ${mapId}`);
+    return found;
+  },
+  npc(id: string): NpcDef {
+    const found = get().npcs.npcs.find((n) => n.id === id);
+    if (!found) throw new Error(`NPC desconhecido: ${id}`);
+    return found;
+  },
+  dialogue(id: string): DialogueDef {
+    const found = get().dialogues[id];
+    if (!found) throw new Error(`Diálogo desconhecido: ${id}`);
+    return found;
   },
 };
 

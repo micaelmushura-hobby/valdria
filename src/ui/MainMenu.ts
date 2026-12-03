@@ -1,13 +1,14 @@
 /**
  * Menu principal dentro do jogo (C/Tab, Start ou botão ☰):
- * Ficha, Salvar, Exportar save, Voltar ao título — e "+1000 XP" só em dev.
+ * Ficha, Salvar, Exportar save, Voltar ao título — e atalhos de debug só em dev.
  */
 import { t } from '../core/i18n';
 import { el, mountOverlay } from './dom';
 import { pushFocus } from './focus';
 import { createMenuList, type MenuItem } from './MenuList';
 
-export type MainMenuOption = 'sheet' | 'save' | 'export' | 'title' | 'debugXp' | 'close';
+export type MainMenuOption =
+  'sheet' | 'save' | 'export' | 'title' | 'debugXp' | 'debugTime' | 'debugFade' | 'close';
 
 export function mainMenuItems(dev: boolean): MenuItem[] {
   const items: MenuItem[] = [
@@ -16,7 +17,13 @@ export function mainMenuItems(dev: boolean): MenuItem[] {
     { id: 'export', label: t('menu.export') },
     { id: 'title', label: t('menu.title') },
   ];
-  if (dev) items.push({ id: 'debugXp', label: t('menu.debugXp') });
+  if (dev) {
+    items.push(
+      { id: 'debugXp', label: t('menu.debugXp') },
+      { id: 'debugTime', label: t('menu.debugTime') },
+      { id: 'debugFade', label: t('menu.debugFade') },
+    );
+  }
   items.push({ id: 'close', label: t('common.close') });
   return items;
 }

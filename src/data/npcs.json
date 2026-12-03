@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "npcs": [
+    { "id": "celeste", "name": "Dona Celeste", "color": "#c9a0dc", "dialogue": "celeste", "schedule": "always", "behavior": "idle", "turnToPlayer": true },
+    { "id": "zeca", "name": "Zeca", "color": "#d9783b", "dialogue": "zeca", "schedule": "day", "behavior": "idle", "turnToPlayer": true },
+    { "id": "lurdes", "name": "Dona Lurdes", "color": "#e0c04a", "dialogue": "lurdes", "schedule": "day", "behavior": "idle", "turnToPlayer": true },
+    { "id": "tonho", "name": "Tonho", "color": "#6fc36b", "dialogue": "tonho", "schedule": "day", "behavior": "wander", "turnToPlayer": true },
+    { "id": "cida", "name": "Cida", "color": "#e58fb0", "dialogue": "cida", "schedule": "always", "behavior": "wander", "turnToPlayer": true },
+    { "id": "amaro", "name": "Seu Amaro", "color": "#8c8c8c", "dialogue": "amaro", "schedule": "always", "behavior": "idle", "turnToPlayer": false },
+    { "id": "joca", "name": "Joca", "color": "#5d7fd6", "dialogue": "joca", "schedule": "night", "behavior": "idle", "turnToPlayer": true }
+  ]
+}

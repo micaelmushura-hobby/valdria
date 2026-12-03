@@ -7,8 +7,23 @@
 
 export type Migration = (data: Record<string, unknown>) => Record<string, unknown>;
 
-/** Chave = versão de origem. Vazio enquanto só existe a versão 1. */
-export const migrations: Readonly<Record<number, Migration>> = {};
+/** Mapa usado por saves v1, que ainda não tinham mapa explorável. */
+export const V1_DEFAULT_MAP = 'casa_avo';
+
+/** Chave = versão de origem. */
+export const migrations: Readonly<Record<number, Migration>> = {
+  /**
+   * v1 → v2 (Marco 2): `location` ganha `mapId` e x/y passam a ser tiles.
+   * A posição antiga (0,0) não serve: a cena cai no spawn "default" do mapa.
+   */
+  1: (data) => {
+    const loc = (data.location ?? {}) as Record<string, unknown>;
+    return {
+      ...data,
+      location: { ...loc, mapId: V1_DEFAULT_MAP, x: -1, y: -1 },
+    };
+  },
+};
 
 export class SaveVersionError extends Error {
   constructor(

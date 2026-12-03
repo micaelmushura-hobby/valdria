@@ -4,7 +4,7 @@
   "defaultNames": { "m": "Cauã", "f": "Luana" },
   "nameMaxLength": 12,
   "startLevel": 1,
-  "startLocation": { "regionId": "vila_mare", "x": 0, "y": 0, "facing": "down" },
+  "startLocation": { "regionId": "vila_mare", "mapId": "casa_avo", "x": 2, "y": 3, "facing": "down" },
   "startClock": { "day": 1, "minute": 360 },
   "startConchas": 0
 }

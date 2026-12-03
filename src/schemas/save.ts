@@ -6,7 +6,7 @@
 import { z } from 'zod';
 import { idSchema, statsSchema } from './common';
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 export const META_VERSION = 1;
 export const SAVE_FORMAT = 'valdria-save';
 
@@ -46,8 +46,10 @@ export const newGameFileSchema = z.strictObject({
   startLevel: z.number().int().min(1),
   startLocation: z.strictObject({
     regionId: idSchema,
-    x: z.number(),
-    y: z.number(),
+    mapId: idSchema,
+    /** Tile (não pixel). Posição inválida cai no spawn "default" do mapa. */
+    x: z.number().int(),
+    y: z.number().int(),
     facing: facingSchema,
   }),
   startClock: z.strictObject({

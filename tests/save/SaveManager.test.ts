@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildNewGameState } from '../../src/core/GameState';
-import { SaveVersionError, migrate } from '../../src/core/save/migrations';
+import { SaveVersionError, V1_DEFAULT_MAP, migrate } from '../../src/core/save/migrations';
 import { SaveError, SaveManager, parseSave } from '../../src/core/save/SaveManager';
 import { memoryStore } from '../../src/core/save/stores';
 import { SAVE_FORMAT, SAVE_VERSION, type GameStateData } from '../../src/schemas/save';
@@ -136,5 +136,24 @@ describe('migrações', () => {
     const file = { format: SAVE_FORMAT, savedAt: 'x', state: v1 };
     const table = { 1: (d: Record<string, unknown>) => ({ ...d }) };
     expect(parseSave(file, table, 2).state.version).toBe(2);
+  });
+
+  it('save v1 real (Marco 1, sem mapa) vira v2 e cai no spawn padrão da casa', () => {
+    const v2 = newState();
+    const v1 = {
+      ...v2,
+      version: 1,
+      location: { regionId: 'vila_mare', x: 0, y: 0, facing: 'down' },
+    };
+    const out = parseSave({ format: SAVE_FORMAT, savedAt: 'x', state: v1 });
+    expect(out.state.version).toBe(SAVE_VERSION);
+    expect(out.state.location).toEqual({
+      regionId: 'vila_mare',
+      mapId: V1_DEFAULT_MAP,
+      x: -1,
+      y: -1,
+      facing: 'down',
+    });
+    expect(out.state.characters).toEqual(v2.characters);
   });
 });

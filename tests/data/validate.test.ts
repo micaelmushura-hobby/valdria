@@ -98,3 +98,27 @@ describe('validação dos dados', () => {
     expect(validateGameData(f)).not.toEqual([]);
   });
 });
+
+describe('validação do mundo', () => {
+  type Dlg = { dialogues: Record<string, { nodes: Record<string, AnyRecord> }> };
+  const dlg = (f: Record<string, unknown>) => f['dialogues/vila_mare.json'] as Dlg;
+
+  it('pega ligação quebrada, quem fala desconhecido e NPC sem diálogo', () => {
+    const f = files();
+    const zeca = dlg(f).dialogues.zeca;
+    if (zeca?.nodes.yes) zeca.nodes.yes.next = 'nao_existe';
+    if (zeca?.nodes.no) zeca.nodes.no.speaker = 'fantasma';
+    const npcs = (f['npcs.json'] as { npcs: AnyRecord[] }).npcs;
+    if (npcs[0]) npcs[0].dialogue = 'sumiu';
+    const msgs = messages(validateGameData(f)).join('\n');
+    expect(msgs).toMatch(/ligação quebrada: yes → nao_existe/);
+    expect(msgs).toMatch(/fantasma/);
+    expect(msgs).toMatch(/diálogo "sumiu" não existe/);
+  });
+
+  it('mapa inicial precisa ser da região inicial', () => {
+    const f = files();
+    (f['newgame.json'] as { startLocation: AnyRecord }).startLocation.mapId = 'outro_mapa';
+    expect(messages(validateGameData(f)).join('\n')).toMatch(/não é da região/);
+  });
+});

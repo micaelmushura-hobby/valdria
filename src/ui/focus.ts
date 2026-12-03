@@ -25,3 +25,8 @@ export function pushFocus(handler: Handler): () => void {
     if (i >= 0) stack.splice(i, 1);
   };
 }
+
+/** true se `handler` é quem está no topo da pilha (ex.: andar só sem menu aberto). */
+export function hasFocus(handler: Handler): boolean {
+  return stack.at(-1)?.handler === handler;
+}

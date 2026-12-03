@@ -62,10 +62,12 @@
 - Efeito de dessaturação por região (flag `restored`).
 
 **Critérios de aceite**
-- [ ] Andar pela vila, entrar na casa da avó e voltar.
-- [ ] Diálogo com escolha que muda uma flag e outra fala reage a ela.
-- [ ] Dia e noite visíveis; um NPC só aparece à noite.
-- [ ] 60 fps no celular (ou CPU 4× lenta no DevTools ≥ 50 fps).
+- [x] Andar pela vila, entrar na casa da avó e voltar.
+- [x] Diálogo com escolha que muda uma flag e outra fala reage a ela.
+- [x] Dia e noite visíveis; um NPC só aparece à noite.
+- [x] 60 fps no celular (ou CPU 4× lenta no DevTools ≥ 50 fps).
+
+> Concluído em 2026-12-03. Zeca pede ajuda com a rede (flag `vila.zeca_rede`); Lurdes e a avó reagem. Joca só aparece à noite no cais. Medido no Chrome: ~60 fps andando pela vila, também com CPU 4× lenta. Mapas gerados por `npm run maps` (ver `DECISOES.md`).
 
 ---
 

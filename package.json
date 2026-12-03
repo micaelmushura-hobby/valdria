@@ -15,7 +15,8 @@
     "test:watch": "vitest",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "validate": "tsx tools/validate-data.ts"
+    "validate": "tsx tools/validate-data.ts",
+    "maps": "tsx tools/maps/build-maps.ts"
   },
   "dependencies": {
     "idb-keyval": "^6.3.0",

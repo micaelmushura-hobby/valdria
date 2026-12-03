@@ -51,6 +51,8 @@ export interface GameEvents {
   'data:loaded': { classes: number; arts: number };
   'scene:started': { key: string };
   'title:select': { option: string };
+  'flags:changed': { changes: Record<string, boolean | number | string> };
+  'clock:changed': { day: number; minute: number };
 }
 
 export const events = new EventBus<GameEvents>();

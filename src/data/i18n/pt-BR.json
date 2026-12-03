@@ -34,12 +34,30 @@
     "classAction": "Ação"
   },
   "stats": {
-    "FOR": { "short": "FOR", "name": "Força" },
-    "RES": { "short": "RES", "name": "Resistência" },
-    "DES": { "short": "DES", "name": "Destreza" },
-    "VEL": { "short": "VEL", "name": "Velocidade" },
-    "FOC": { "short": "FOC", "name": "Foco" },
-    "ESP": { "short": "ESP", "name": "Espírito" }
+    "FOR": {
+      "short": "FOR",
+      "name": "Força"
+    },
+    "RES": {
+      "short": "RES",
+      "name": "Resistência"
+    },
+    "DES": {
+      "short": "DES",
+      "name": "Destreza"
+    },
+    "VEL": {
+      "short": "VEL",
+      "name": "Velocidade"
+    },
+    "FOC": {
+      "short": "FOC",
+      "name": "Foco"
+    },
+    "ESP": {
+      "short": "ESP",
+      "name": "Espírito"
+    }
   },
   "derived": {
     "hpMax": "PV máx.",
@@ -87,7 +105,9 @@
     "save": "Salvar",
     "export": "Exportar save",
     "title": "Voltar ao título",
-    "debugXp": "+1000 XP (debug)"
+    "debugXp": "+1000 XP (debug)",
+    "debugTime": "+3 horas (debug)",
+    "debugFade": "Desbotar a região (debug)"
   },
   "save": {
     "titleSave": "Salvar em qual espaço?",
@@ -111,6 +131,18 @@
     "vila_mare": "Vila Maré"
   },
   "world": {
-    "placeholder": "O mapa da vila chega no próximo marco. Abra o menu (C, Tab ou ☰)."
+    "clock": "Dia {day} · {time}"
+  },
+  "maps": {
+    "vila_mare": "Vila Maré",
+    "casa_avo": "Casa da Vó"
+  },
+  "rest": {
+    "title": "Descansar",
+    "morning": "Dormir até de manhã",
+    "evening": "Dormir até a noite",
+    "save": "Salvar o jogo",
+    "cancel": "Agora não",
+    "rested": "Você descansou. PV e PE recuperados."
   }
 }

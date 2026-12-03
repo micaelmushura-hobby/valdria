@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "movement": {
+    "walkTilesPerSec": 4.5,
+    "runTilesPerSec": 8,
+    "npcTilesPerSec": 2.25,
+    "touchRunHoldMs": 600,
+    "turnOnlyMs": 90
+  },
+  "dialogue": { "charsPerSecond": 45 },
+  "dayNight": {
+    "nightStart": 1140,
+    "nightEnd": 300,
+    "tint": [
+      { "minute": 0, "color": "#141c4a", "alpha": 0.6 },
+      { "minute": 300, "color": "#141c4a", "alpha": 0.55 },
+      { "minute": 390, "color": "#ff9a5c", "alpha": 0.18 },
+      { "minute": 480, "color": "#ffffff", "alpha": 0 },
+      { "minute": 1020, "color": "#ffffff", "alpha": 0 },
+      { "minute": 1110, "color": "#ff7a3c", "alpha": 0.25 },
+      { "minute": 1200, "color": "#1c2460", "alpha": 0.5 },
+      { "minute": 1439, "color": "#141c4a", "alpha": 0.6 }
+    ],
+    "indoorStrength": 0.5
+  },
+  "rest": { "wakeMinute": 360, "eveningMinute": 1140 },
+  "npcWander": { "pauseMinMs": 1200, "pauseMaxMs": 3500, "radius": 3 },
+  "transitions": { "fadeMs": 250 },
+  "desbotar": { "fadedSaturation": 0.15, "tweenMs": 1500 }
+}
