@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "notes": "Setas: L=esquerda, R=direita, U=alto, D=baixo. 'learnLevel' = LV mínimo para a Arte poder ser descoberta. O tamanho da sequência deve caber nos comandos da classe naquele LV (ver progression.derived.commands). Artes Supremas exigem Ímpeto cheio; quando o Ímpeto está cheio, a barra de setas ganha espaços extras até caber a Suprema. Para o protagonista, a Suprema destrava no LV de 'unlock.level'; para amigos da história, destrava na missão de laço 'unlock.companionQuest'.",
+  "arts": [
+    { "id": "remada", "classId": "brigador", "name": "Remada", "sequence": ["R", "R", "U"], "learnLevel": 1, "mult": 1.6, "effects": [{ "type": "guard_break", "chance": 1.0 }], "flavor": "Do jeito que o pai ensinou no barco." },
+    { "id": "ancora", "classId": "brigador", "name": "Âncora", "sequence": ["D", "U", "U"], "learnLevel": 5, "mult": 1.9, "effects": [{ "type": "stun", "chance": 0.15, "duration": 1 }] },
+    { "id": "saco_de_sal", "classId": "brigador", "name": "Saco de Sal", "sequence": ["L", "R", "D", "U"], "learnLevel": 12, "mult": 2.4, "effects": [{ "type": "guard_break", "chance": 1.0 }] },
+    { "id": "mare_cheia", "classId": "brigador", "name": "Maré Cheia", "sequence": ["U", "D", "U", "D", "L"], "learnLevel": 22, "mult": 3.0, "element": "mare", "effects": [{ "type": "status", "status": "encharcado", "chance": 0.4 }] },
+    { "id": "punho_de_estivador", "classId": "brigador", "name": "Punho de Estivador", "sequence": ["R", "L", "R", "L", "U", "U"], "learnLevel": 35, "mult": 3.8, "effects": [{ "type": "guard_break", "chance": 1.0 }, { "type": "stun", "chance": 0.25, "duration": 1 }] },
+    { "id": "carga_do_porto", "classId": "brigador", "name": "Carga do Porto", "sequence": ["U", "U", "D", "D", "L", "R", "U"], "learnLevel": 30, "mult": 6.0, "supreme": true, "requiresImpetus": 100, "unlock": { "level": 30, "companionQuest": "laco_jo" }, "effects": [{ "type": "self_buff", "status": "abrigo", "duration": 3 }], "flavor": "Ninguém carrega sozinho." },
+
+    { "id": "entrega_expressa", "classId": "corredor", "name": "Entrega Expressa", "sequence": ["R", "D", "R"], "learnLevel": 1, "mult": 1.5, "effects": [{ "type": "delay_turn", "chance": 0.5 }] },
+    { "id": "rasteira", "classId": "corredor", "name": "Rasteira", "sequence": ["D", "D", "L"], "learnLevel": 4, "mult": 1.7, "effects": [{ "type": "delay_turn", "chance": 1.0 }] },
+    { "id": "atalho", "classId": "corredor", "name": "Atalho", "sequence": ["L", "D", "R", "U"], "learnLevel": 8, "mult": 2.1, "effects": [{ "type": "crit_bonus", "value": 15 }] },
+    { "id": "carta_registrada", "classId": "corredor", "name": "Carta Registrada", "sequence": ["R", "L", "D", "U", "R"], "learnLevel": 15, "mult": 2.6, "element": "vento", "effects": [{ "type": "never_miss" }] },
+    { "id": "rota_de_fuga", "classId": "corredor", "name": "Rota de Fuga", "sequence": ["D", "R", "D", "L", "D", "U"], "learnLevel": 28, "mult": 3.3, "effects": [{ "type": "self_buff", "status": "esquiva_alta", "duration": 2 }] },
+    { "id": "ultima_entrega", "classId": "corredor", "name": "Última Entrega", "sequence": ["R", "D", "L", "U", "R", "D", "L", "U"], "learnLevel": 30, "mult": 6.4, "supreme": true, "requiresImpetus": 100, "unlock": { "level": 30, "companionQuest": "laco_tito" }, "effects": [{ "type": "hits_all" }], "flavor": "Toda carta chega. Às vezes atrasada." },
+
+    { "id": "ponto_cruz", "classId": "tecelao", "name": "Ponto Cruz", "sequence": ["L", "R"], "learnLevel": 1, "mult": 1.3, "effects": [{ "type": "heal_self_pct", "value": 0.05 }] },
+    { "id": "arremate", "classId": "tecelao", "name": "Arremate", "sequence": ["U", "L"], "learnLevel": 3, "mult": 1.4, "effects": [{ "type": "status", "status": "esquecido", "chance": 0.2 }] },
+    { "id": "bordado", "classId": "tecelao", "name": "Bordado", "sequence": ["L", "R", "U"], "learnLevel": 11, "mult": 1.8, "effects": [{ "type": "heal_party_pct", "value": 0.05 }] },
+    { "id": "croche_de_luz", "classId": "tecelao", "name": "Crochê de Luz", "sequence": ["L", "R", "L", "U"], "learnLevel": 21, "mult": 2.3, "element": "luz", "effects": [{ "type": "heal_party_pct", "value": 0.08 }] },
+    { "id": "colcha", "classId": "tecelao", "name": "Colcha", "sequence": ["D", "L", "R", "U", "D"], "learnLevel": 33, "mult": 2.8, "effects": [{ "type": "party_buff", "status": "abrigo", "duration": 2 }] },
+    { "id": "manto_de_retalhos", "classId": "tecelao", "name": "Manto de Retalhos", "sequence": ["L", "R", "L", "R", "U", "D", "U"], "learnLevel": 30, "mult": 4.0, "supreme": true, "requiresImpetus": 100, "unlock": { "level": 30, "companionQuest": "laco_dalva" }, "element": "luz", "effects": [{ "type": "heal_party_pct", "value": 0.4 }, { "type": "party_buff", "status": "abrigo", "duration": 3 }], "flavor": "Cada retalho é alguém que a gente não esqueceu." },
+
+    { "id": "sinal", "classId": "faroleiro", "name": "Sinal", "sequence": ["U", "U", "U"], "learnLevel": 1, "mult": 1.5, "element": "luz", "effects": [{ "type": "light_charge", "value": 1 }] },
+    { "id": "gancho", "classId": "faroleiro", "name": "Gancho", "sequence": ["R", "D", "U", "U"], "learnLevel": 11, "mult": 2.0, "effects": [{ "type": "light_charge", "value": 1 }, { "type": "delay_turn", "chance": 0.3 }] },
+    { "id": "corrente_de_ancora", "classId": "faroleiro", "name": "Corrente de Âncora", "sequence": ["L", "L", "D", "R"], "learnLevel": 14, "mult": 2.2, "effects": [{ "type": "guard_break", "chance": 1.0 }] },
+    { "id": "farol_alto", "classId": "faroleiro", "name": "Farol Alto", "sequence": ["D", "R", "L", "U", "U"], "learnLevel": 21, "mult": 2.8, "element": "luz", "effects": [{ "type": "light_charge", "value": 1 }, { "type": "reveal_weakness" }] },
+    { "id": "sinal_ao_mar", "classId": "faroleiro", "name": "Sinal ao Mar", "sequence": ["U", "U", "D", "D", "L", "R", "L", "R"], "learnLevel": 51, "mult": 0, "easterEgg": true, "hidden": true, "effects": [{ "type": "cosmetic", "line": "amaro_sinal_ao_mar" }], "flavor": "Alguém, em algum lugar, viu." },
+    { "id": "noite_clara", "classId": "faroleiro", "name": "Noite Clara", "sequence": ["U", "D", "U", "D", "L", "R", "U", "U"], "learnLevel": 30, "mult": 6.2, "supreme": true, "requiresImpetus": 100, "unlock": { "level": 30, "companionQuest": "laco_amaro" }, "element": "luz", "effects": [{ "type": "hits_all" }, { "type": "heal_party_pct", "value": 0.2 }, { "type": "light_charge", "value": 5 }], "flavor": "Quarenta anos de noites, acesas de uma vez." }
+  ]
+}

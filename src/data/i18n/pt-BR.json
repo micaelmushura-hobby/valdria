@@ -1,0 +1,116 @@
+{
+  "game": {
+    "name": "Valdria",
+    "subtitle": "O Desbotar"
+  },
+  "common": {
+    "back": "Voltar",
+    "close": "Fechar"
+  },
+  "boot": {
+    "loading": "Carregando…",
+    "dataError": "Os dados do jogo têm erros. Veja o console do navegador."
+  },
+  "title": {
+    "newGame": "Novo jogo",
+    "continue": "Continuar",
+    "import": "Importar save",
+    "saveNotice": "Seu progresso fica salvo neste navegador.",
+    "hintKeyboard": "Setas para escolher · Enter para confirmar",
+    "version": "v{version}"
+  },
+  "ui": {
+    "rotateDevice": "Gire o celular para jogar na horizontal."
+  },
+  "create": {
+    "title": "Quem é você?",
+    "name": "Nome",
+    "appearance": "Aparência",
+    "genderM": "Ele",
+    "genderF": "Ela",
+    "class": "Classe",
+    "start": "Começar",
+    "passive": "Passiva",
+    "classAction": "Ação"
+  },
+  "stats": {
+    "FOR": { "short": "FOR", "name": "Força" },
+    "RES": { "short": "RES", "name": "Resistência" },
+    "DES": { "short": "DES", "name": "Destreza" },
+    "VEL": { "short": "VEL", "name": "Velocidade" },
+    "FOC": { "short": "FOC", "name": "Foco" },
+    "ESP": { "short": "ESP", "name": "Espírito" }
+  },
+  "derived": {
+    "hpMax": "PV máx.",
+    "peMax": "PE máx.",
+    "atk": "Ataque",
+    "def": "Defesa",
+    "ecoAtk": "Ataque de Eco",
+    "ecoDef": "Defesa de Eco",
+    "crit": "Crítico",
+    "evasion": "Esquiva",
+    "accuracy": "Precisão",
+    "commands": "Comandos",
+    "impetusGainMult": "Ganho de Ímpeto"
+  },
+  "equip": {
+    "weapon": "Arma",
+    "outfit": "Roupa",
+    "accessory1": "Acessório 1",
+    "accessory2": "Acessório 2",
+    "amulet": "Amuleto"
+  },
+  "sheet": {
+    "hp": "PV",
+    "pe": "PE",
+    "xp": "XP {current} / {needed}",
+    "xpBond": "XP de Laço {current} / {needed}",
+    "statsTitle": "Atributos",
+    "derivedTitle": "Derivados",
+    "equipTitle": "Equipamento",
+    "ecosTitle": "Ecos",
+    "artsTitle": "Artes",
+    "none": "—",
+    "emptySlot": "vazio",
+    "freePoints": "Pontos livres: {n}",
+    "addPoint": "Somar 1 ponto em {stat}",
+    "undo": "Desfazer",
+    "confirm": "Confirmar",
+    "close": "Fechar",
+    "levelUp": "{name} chegou ao {level}! +{points} pontos livres.",
+    "xpGained": "+{xp} XP"
+  },
+  "menu": {
+    "heading": "Menu",
+    "sheet": "Ficha",
+    "save": "Salvar",
+    "export": "Exportar save",
+    "title": "Voltar ao título",
+    "debugXp": "+1000 XP (debug)"
+  },
+  "save": {
+    "titleSave": "Salvar em qual espaço?",
+    "titleLoad": "Continuar de onde?",
+    "slot": "Espaço {n}",
+    "autoSlot": "Automático",
+    "empty": "Vazio",
+    "summary": "{name} · {cls} {level} · {time} · {date}",
+    "saved": "Jogo salvo no espaço {slot}.",
+    "exported": "Save exportado. Guarde o arquivo em um lugar seguro.",
+    "imported": "Save importado.",
+    "error": {
+      "notJson": "Esse arquivo não é um save do Valdria.",
+      "notASave": "Esse arquivo não é um save do Valdria.",
+      "tooNew": "Esse save é de uma versão mais nova do jogo.",
+      "invalid": "Esse save está danificado.",
+      "writeFailed": "Não foi possível salvar neste navegador."
+    }
+  },
+  "regions": {
+    "vila_mare": "Vila Maré"
+  },
+  "world": {
+    "placeholder": "O mapa da vila chega no próximo marco. Abra o menu (C, Tab ou ☰)."
+  }
+}

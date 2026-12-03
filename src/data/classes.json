@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "classes": [
+    {
+      "id": "brigador",
+      "name": { "m": "Brigador", "f": "Brigadora" },
+      "tagline": "Quem segura a linha.",
+      "description": "Gente que trabalhou com o corpo: estivador, pescador, pedreiro. Bate forte e aguenta muito.",
+      "secret": false,
+      "color": "#C8743A",
+      "baseStats": { "FOR": 8, "RES": 8, "DES": 4, "VEL": 4, "FOC": 3, "ESP": 5 },
+      "growth": { "FOR": 1.2, "RES": 1.2, "DES": 0.5, "VEL": 0.4, "FOC": 0.3, "ESP": 0.6 },
+      "hpPerLevel": 12,
+      "commandBonus": 0,
+      "critBonus": 0,
+      "ecoSlots": 3,
+      "passive": {
+        "id": "firmeza",
+        "name": "Firmeza",
+        "description": "Abaixo de 30% de PV, +20% de FOR e +20% de DEF.",
+        "params": { "hpThreshold": 0.3, "forBonus": 0.2, "defBonus": 0.2 }
+      },
+      "classAction": {
+        "id": "proteger",
+        "name": "Proteger",
+        "description": "Recebe 60% do dano que iria para um aliado até o próximo turno.",
+        "params": { "redirect": 0.6, "duration": 1 }
+      },
+      "arrowTrait": { "arrow": "up", "effect": "guard_break", "chance": 1.0 },
+      "weaponTypes": ["punhos", "martelo"]
+    },
+    {
+      "id": "corredor",
+      "name": { "m": "Corredor", "f": "Corredora" },
+      "tagline": "Quem nunca para.",
+      "description": "Carteiros, entregadores, ambulantes. Rápidos, precisos, combos longos.",
+      "secret": false,
+      "color": "#E8C23A",
+      "baseStats": { "FOR": 6, "RES": 4, "DES": 8, "VEL": 8, "FOC": 3, "ESP": 3 },
+      "growth": { "FOR": 0.8, "RES": 0.5, "DES": 1.1, "VEL": 1.2, "FOC": 0.3, "ESP": 0.3 },
+      "hpPerLevel": 8,
+      "commandBonus": 1,
+      "critBonus": 7,
+      "ecoSlots": 3,
+      "passive": {
+        "id": "embalo",
+        "name": "Embalo",
+        "description": "Cada seta seguida que não repete a anterior dá +5% de dano no combo (até +40%).",
+        "params": { "perStep": 0.05, "max": 0.4 }
+      },
+      "classAction": {
+        "id": "disparada",
+        "name": "Disparada",
+        "description": "Age primeiro no próximo turno, garantido.",
+        "params": {}
+      },
+      "arrowTrait": { "arrow": "down", "effect": "delay_turn", "chance": 0.5 },
+      "weaponTypes": ["botas", "faca"]
+    },
+    {
+      "id": "tecelao",
+      "name": { "m": "Tecelão", "f": "Tecelã" },
+      "tagline": "Quem cuida.",
+      "description": "Parteiras, rezadeiras, enfermeiros, professores. Ecos fortes, cura e proteção.",
+      "secret": false,
+      "color": "#9B7FC8",
+      "baseStats": { "FOR": 3, "RES": 4, "DES": 5, "VEL": 5, "FOC": 9, "ESP": 6 },
+      "growth": { "FOR": 0.3, "RES": 0.5, "DES": 0.6, "VEL": 0.6, "FOC": 1.3, "ESP": 0.9 },
+      "hpPerLevel": 7,
+      "commandBonus": -1,
+      "critBonus": 0,
+      "ecoSlots": 3,
+      "passive": {
+        "id": "maos_boas",
+        "name": "Mãos Boas",
+        "description": "Ecos custam 15% menos PE e curas são 20% mais fortes.",
+        "params": { "peDiscount": 0.15, "healBonus": 0.2 }
+      },
+      "classAction": {
+        "id": "tecer_laco",
+        "name": "Tecer Laço",
+        "description": "Liga dois aliados por 3 turnos: dividem o dano recebido e 50% das curas passam de um para o outro.",
+        "params": { "duration": 3, "healShare": 0.5 }
+      },
+      "arrowTrait": { "arrow": "any_last", "effect": "free_eco_cast", "chance": 1.0 },
+      "weaponTypes": ["bastao", "fio", "sino"]
+    },
+    {
+      "id": "faroleiro",
+      "name": { "m": "Faroleiro", "f": "Faroleira" },
+      "tagline": "Quem mantém a luz acesa.",
+      "description": "Quem passou a vida mantendo uma luz acesa para alguém voltar.",
+      "secret": true,
+      "unlockFlag": "faroleiro",
+      "color": "#F2D16B",
+      "baseStats": { "FOR": 6, "RES": 7, "DES": 6, "VEL": 5, "FOC": 6, "ESP": 6 },
+      "growth": { "FOR": 0.8, "RES": 0.8, "DES": 0.7, "VEL": 0.7, "FOC": 0.8, "ESP": 0.8 },
+      "hpPerLevel": 10,
+      "commandBonus": 0,
+      "critBonus": 3,
+      "ecoSlots": 2,
+      "passive": {
+        "id": "luz_guardada",
+        "name": "Luz Guardada",
+        "description": "Ganha 1 carga de Luz sempre que um aliado leva dano (máx. 5).",
+        "params": { "maxCharges": 5 }
+      },
+      "classAction": {
+        "id": "acender",
+        "name": "Acender",
+        "description": "Gasta cargas de Luz: 1 = remove status; 2 = revela fraquezas; 5 = Feixe do Farol.",
+        "params": {
+          "cleanseCost": 1,
+          "revealCost": 2,
+          "beamCost": 5,
+          "beamPower": 1.8,
+          "beamHealPct": 0.15
+        }
+      },
+      "arrowTrait": { "arrow": "ends_up_up", "effect": "gain_light_charge", "chance": 1.0 },
+      "weaponTypes": ["lanterna", "gancho", "corrente"]
+    }
+  ]
+}

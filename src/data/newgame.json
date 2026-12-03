@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "protagonistId": "protagonist",
+  "defaultNames": { "m": "Cauã", "f": "Luana" },
+  "nameMaxLength": 12,
+  "startLevel": 1,
+  "startLocation": { "regionId": "vila_mare", "x": 0, "y": 0, "facing": "down" },
+  "startClock": { "day": 1, "minute": 360 },
+  "startConchas": 0
+}

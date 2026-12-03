@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "xpCurve": { "formula": "floor(a * LV^p + b * LV)", "a": 50, "p": 1.6, "b": 100 },
+  "maxLevel": 99,
+  "freePointsPerLevel": 3,
+  "bondLevels": {
+    "xpBase": 100000,
+    "xpGrowth": 1.02,
+    "freePointsPerBond": 1,
+    "statMultPerBond": 0.005,
+    "statMultMax": 0.5
+  },
+  "enemyXp": {
+    "formula": "floor(k * LV^p * typeMult)",
+    "k": 12,
+    "p": 1.45,
+    "typeMult": { "common": 1, "elite": 3, "boss": 15 },
+    "lowLevelPenalty": { "startDiff": 5, "perLevel": 0.15, "minMult": 0.1 }
+  },
+  "reserveXpShare": 0.75,
+  "derived": {
+    "hp": { "base": 40, "perRES": 8 },
+    "pe": { "base": 10, "perFOC": 3, "perLevel": 1 },
+    "atk": { "perFOR": 2 },
+    "def": { "perRES": 1.5 },
+    "ecoAtk": { "perFOC": 2 },
+    "ecoDef": { "perESP": 1.5 },
+    "crit": { "base": 3, "perDES": 0.15, "max": 40 },
+    "evasion": { "base": 2, "perVEL": 0.1, "max": 25 },
+    "accuracy": { "base": 90, "perDES": 0.1, "max": 100 },
+    "commands": { "base": 3, "levelsPerCommand": 10, "desPerCommand": 25, "max": 9, "min": 2 },
+    "impetusGainMult": { "base": 1, "perESP": 0.01 }
+  },
+  "impetus": {
+    "max": 100,
+    "onDealDamage": 40,
+    "onTakeDamage": 60,
+    "onConcentrate": 25
+  },
+  "battle": {
+    "critMult": 1.5,
+    "physVariance": [0.9, 1.1],
+    "ecoVariance": [0.95, 1.05],
+    "speedVariance": [0.9, 1.1],
+    "concentrateDamageReduction": 0.5,
+    "fleeBase": 0.5,
+    "fleePerVelDiff": 0.02,
+    "fleeMin": 0.1,
+    "fleeMax": 0.95,
+    "defeatConchasLoss": 0.1,
+    "chainBonus": 0.25
+  },
+  "arrows": {
+    "left": { "mult": 0.8 },
+    "right": { "mult": 0.9 },
+    "up": { "mult": 1.1 },
+    "down": { "mult": 1.0 }
+  },
+  "lootRarityChances": {
+    "comum": 0.7,
+    "incomum": 0.22,
+    "raro": 0.065,
+    "epico": 0.014,
+    "memoravel": 0.001
+  },
+  "clock": { "realMinutesPerGameDay": 24 }
+}

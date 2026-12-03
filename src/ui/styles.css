@@ -1,0 +1,658 @@
+/* Overlays HTML. Unidades em "pixels do jogo" (a camada #ui tem 480×270 e é escalada). */
+:root {
+  --ui-font: 'Pixel Operator', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+  --ink: #f5ecd7;
+  --ink-dim: #b9ad94;
+  --ink-off: #6f6a5f;
+  --accent: #f2b544;
+  --good: #8fd16a;
+  --panel: rgba(18, 22, 36, 0.97);
+  --panel-edge: #f5ecd7;
+  --shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #0b0d14;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+}
+
+#game canvas {
+  image-rendering: pixelated;
+}
+
+#ui {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  font-family: var(--ui-font);
+  color: var(--ink);
+  font-size: 10px;
+  line-height: 1.2;
+  text-shadow: 1px 1px 0 #1b1b1b;
+}
+
+#ui > * {
+  pointer-events: auto;
+}
+
+#ui h2,
+#ui h3,
+#ui p {
+  margin: 0;
+}
+
+#ui table {
+  border-collapse: collapse;
+}
+
+/* ---------- Peças comuns ---------- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  box-shadow: var(--shadow);
+  padding: 6px;
+}
+
+.panel-title {
+  font-size: 11px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 9px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--ink-dim);
+  padding: 2px 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-shadow: inherit;
+}
+
+.btn:disabled {
+  color: var(--ink-off);
+  border-color: var(--ink-off);
+  cursor: default;
+}
+
+.btn.selected,
+.btn:not(:disabled):hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-primary:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.btn:focus {
+  outline: none;
+}
+
+.overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 13, 20, 0.45);
+}
+
+.overlay-right {
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 24px 8px 0 0;
+  background: transparent;
+}
+
+/* Lista de opções (título, menu, slots) */
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.menu-option {
+  display: block;
+  width: 100%;
+  padding: 3px 8px 3px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  touch-action: manipulation;
+  text-shadow: inherit;
+}
+
+.menu-option .menu-label {
+  display: block;
+  font-size: 10px;
+}
+
+.menu-option .menu-detail {
+  display: block;
+  font-size: 8px;
+  color: var(--ink-dim);
+}
+
+.menu-option.selected::before {
+  content: '▶';
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  color: var(--accent);
+  font-size: 7px;
+}
+
+.menu-option.selected .menu-label {
+  color: var(--accent);
+}
+
+.menu-option:disabled .menu-label {
+  color: var(--ink-off);
+}
+
+.menu-option:disabled {
+  cursor: default;
+}
+
+.menu-option:focus {
+  outline: none;
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  max-width: 420px;
+  padding: 4px 10px;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  box-shadow: var(--shadow);
+  font-size: 9px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ---------- Tela de título ---------- */
+.title-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.title-screen > * {
+  pointer-events: auto;
+}
+
+.title-logo {
+  margin: 30px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: bold;
+  text-shadow:
+    1px 1px 0 #1b1b1b,
+    2px 2px 0 rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.title-name {
+  font-size: 34px;
+  letter-spacing: 2px;
+}
+
+.title-sub {
+  margin-top: 2px;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.title-menu {
+  margin-top: 20px;
+  min-width: 130px;
+  padding: 4px;
+}
+
+.title-menu .menu-label {
+  font-size: 11px;
+}
+
+.title-message {
+  min-height: 12px;
+  margin-top: 6px !important;
+  font-size: 9px;
+  opacity: 0;
+  transition: opacity 200ms;
+}
+
+.title-message.visible {
+  opacity: 1;
+}
+
+.title-hint {
+  margin: auto 0 4px !important;
+  font-size: 8px;
+  color: var(--ink-dim);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .title-hint {
+    visibility: hidden;
+  }
+}
+
+.title-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px 4px;
+  font-size: 8px;
+  color: var(--ink-dim);
+}
+
+/* ---------- Slots de save e menu ---------- */
+.slots-panel {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slots-panel > .btn {
+  align-self: flex-end;
+}
+
+.main-menu {
+  min-width: 130px;
+}
+
+/* ---------- Criação de personagem ---------- */
+.create-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+}
+
+.create-form {
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.create-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px 4px;
+  border-left: 2px solid transparent;
+}
+
+.create-row.row-active {
+  border-left-color: var(--accent);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.create-label {
+  font-size: 8px;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.name-input {
+  font: inherit;
+  font-size: 11px;
+  color: var(--ink);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--ink-dim);
+  padding: 2px 4px;
+  width: 100%;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.name-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.name-input::placeholder {
+  color: var(--ink-off);
+}
+
+.choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.choice.selected {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(242, 181, 68, 0.12);
+}
+
+.create-actions {
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.create-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-color: var(--class-color, var(--panel-edge));
+}
+
+.class-name {
+  font-size: 14px;
+  color: var(--class-color, var(--accent));
+}
+
+.class-tagline {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.class-desc,
+.class-ability {
+  font-size: 8.5px;
+  color: var(--ink-dim);
+}
+
+.class-ability {
+  color: var(--ink);
+}
+
+.stat-table th {
+  text-align: left;
+  font-weight: normal;
+  font-size: 9px;
+  width: 28px;
+}
+
+.stat-table .stat-value {
+  width: 18px;
+  text-align: right;
+  padding-right: 4px;
+}
+
+.stat-bar-cell {
+  width: 150px;
+}
+
+.stat-bar {
+  height: 4px;
+  background: var(--class-color, var(--accent));
+}
+
+/* ---------- Ficha ---------- */
+.sheet {
+  background: #12162a;
+  width: 468px;
+  height: 258px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sheet-header {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.portrait {
+  width: 30px;
+  height: 30px;
+  background: var(--class-color);
+  border: 1px solid #1b1b1b;
+  color: #1b1b1b;
+  font-size: 18px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: none;
+}
+
+.sheet-info {
+  flex: 1;
+}
+
+.sheet-name {
+  font-size: 12px;
+}
+
+.sheet-class,
+.sheet-xp {
+  font-size: 8px;
+  color: var(--ink-dim);
+}
+
+.bar {
+  height: 3px;
+  margin: 2px 0 1px;
+  background: rgba(255, 255, 255, 0.12);
+  width: 180px;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+.sheet-vitals {
+  text-align: right;
+  font-size: 9px;
+}
+
+.sheet-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 170px 148px 1fr;
+  gap: 6px;
+  min-height: 0;
+}
+
+.sheet-col {
+  border-top: 1px solid rgba(245, 236, 215, 0.25);
+  padding-top: 2px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sheet-col-title {
+  font-size: 8px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 2px 0 !important;
+}
+
+.stats-table th {
+  text-align: left;
+  font-weight: normal;
+  width: 26px;
+}
+
+.stats-table td,
+.stats-table th,
+.derived-table td,
+.derived-table th {
+  padding: 1px 2px;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.stats-table .stat-name {
+  font-size: 8px;
+  color: var(--ink-dim);
+  width: 58px;
+}
+
+.stats-table tr.row-active {
+  background: rgba(242, 181, 68, 0.14);
+}
+
+.num {
+  text-align: right;
+}
+
+.preview,
+.pending {
+  color: var(--good);
+  font-size: 8px !important;
+}
+
+.btn-plus {
+  padding: 0 4px;
+  font-size: 9px;
+  line-height: 10px;
+}
+
+.free-points {
+  margin-top: 3px;
+  color: var(--accent);
+  font-size: 9px;
+}
+
+.derived-table th {
+  text-align: left;
+  font-weight: normal;
+  color: var(--ink-dim);
+  font-size: 8px !important;
+}
+
+.derived-table tr.changed th {
+  color: var(--ink);
+}
+
+.gear-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 8px;
+}
+
+.gear-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 0 1px;
+}
+
+.gear-slot {
+  color: var(--ink-dim);
+}
+
+.arrows {
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+.sheet-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+/* ---------- HUD do mundo (provisório) ---------- */
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hud > * {
+  pointer-events: auto;
+}
+
+.hud-info {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 6px;
+  font-size: 9px;
+}
+
+.hud-menu {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 18px;
+  padding: 0;
+  font-size: 11px;
+  background: var(--panel);
+}
+
+.hud-note {
+  position: absolute;
+  bottom: 52px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 8px;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+/* ---------- Aviso de orientação (celular em retrato) ---------- */
+.rotate-hint {
+  display: none;
+}
+
+@media (orientation: portrait) and (pointer: coarse) {
+  .rotate-hint {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    text-align: center;
+    font-family: var(--ui-font);
+    font-size: 14px;
+    color: var(--ink);
+    z-index: 10;
+  }
+}

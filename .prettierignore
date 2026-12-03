@@ -1,0 +1,8 @@
+dist
+coverage
+node_modules
+package-lock.json
+# Documentação e dados são escritos à mão no formato que facilita a leitura;
+# os dados são conferidos por `npm run validate`.
+*.md
+src/data
